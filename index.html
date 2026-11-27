@@ -187,18 +187,212 @@
     </div>
   </div>
 
-  <!-- ================= ÍNDICE ================= -->
+  <!-- ================= ÍNDICE INTELIGENTE ================= -->
   <div class="indice">
-    <h3>Navegação Rápida</h3>
-    <ul>
-      <li><a href="#gestao"><i class="fas fa-store"></i> Sistemas de Gestão</a></li>
-      <li><a href="#sst"><i class="fas fa-hard-hat"></i> SST PRO</a></li>
-      <li><a href="#fiscal"><i class="fas fa-file-invoice-dollar"></i> Ferramentas Fiscais</a></li>
-      <li><a href="#conversao"><i class="fas fa-exchange-alt"></i> Conversores</a></li>
-      <li><a href="#consultoria"><i class="fas fa-chart-line"></i> Consultoria & Governança</a></li>
-      <li><a href="#diferenciais"><i class="fas fa-star"></i> Diferenciais</a></li>
-      <li><a href="#contato"><i class="fas fa-address-book"></i> Contato</a></li>
-    </ul>
+    <style>
+      .indice { background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%); }
+      .indice-inteligente .indice-topo {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+      }
+      .indice-inteligente .indice-topo h3 { margin: 0; }
+      .indice-busca {
+        display: flex; align-items: center; gap: 8px;
+        background: white; border: 1px solid #dce8f5; border-radius: 40px;
+        padding: 8px 16px; min-width: 240px; flex: 1; max-width: 360px;
+        transition: 0.2s;
+      }
+      .indice-busca:focus-within { border-color: #00f0ff; box-shadow: 0 0 0 4px rgba(0,240,255,0.12); }
+      .indice-busca i { color: #6b7f93; font-size: 0.9rem; }
+      .indice-busca input {
+        border: none; outline: none; background: transparent;
+        font-size: 0.85rem; color: #0b2b44; width: 100%; font-family: inherit;
+      }
+      .indice-busca input::placeholder { color: #9aabbb; }
+      .indice-limpar {
+        background: none; border: none; cursor: pointer; color: #9aabbb;
+        font-size: 0.9rem; padding: 2px; display: none; transition: 0.2s;
+      }
+      .indice-limpar:hover { color: #c2185b; }
+      .indice-limpar.visivel { display: inline-flex; }
+
+      .indice-grupos { display: flex; flex-direction: column; gap: 18px; }
+      .indice-grupo {
+        background: white; border: 1px solid #e2ecf5; border-radius: 20px;
+        padding: 16px 20px; transition: 0.2s;
+      }
+      .indice-grupo:hover { border-color: #c9e2f5; box-shadow: 0 6px 18px rgba(0,20,50,0.05); }
+      .indice-grupo-titulo {
+        display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 1.5px;
+        text-transform: uppercase; color: #0f2e4f;
+      }
+      .indice-grupo-titulo .dot {
+        width: 10px; height: 10px; border-radius: 50%; background: #00f0ff;
+        box-shadow: 0 0 8px rgba(0,240,255,0.6); flex-shrink: 0;
+      }
+      .indice-grupo-titulo.verde .dot { background: #69f0ae; box-shadow: 0 0 8px rgba(105,240,174,0.6); }
+      .indice-grupo-titulo.roxo .dot { background: #e040fb; box-shadow: 0 0 8px rgba(224,64,251,0.6); }
+      .indice-grupo-titulo.laranja .dot { background: #ffab40; box-shadow: 0 0 8px rgba(255,171,64,0.6); }
+      .indice-grupo-titulo.rosa .dot { background: #ff4081; box-shadow: 0 0 8px rgba(255,64,129,0.6); }
+      .indice-grupo-titulo.marrom .dot { background: #a1887f; box-shadow: 0 0 8px rgba(161,136,127,0.6); }
+
+      .indice-grupo ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+      .indice-grupo ul li { transition: 0.2s; }
+      .indice-grupo ul li.oculto { display: none; }
+      .indice-grupo ul li a {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 18px; background: #f8fbff; border: 1px solid #dce8f5;
+        border-radius: 40px; color: #1a4b77; text-decoration: none;
+        font-size: 0.83rem; font-weight: 600; transition: 0.2s;
+      }
+      .indice-grupo ul li a:hover {
+        background: #020b17; color: #00f0ff; border-color: #020b17;
+        transform: translateY(-2px);
+      }
+      .indice-grupo ul li a i { font-size: 0.85rem; }
+      .indice-grupo-destaque { background: linear-gradient(135deg, #fff8f3, #fff); border-color: #ffe0b2; }
+      .indice-grupo-destaque .indice-grupo-titulo { color: #bf360c; }
+
+      .indice-vazio {
+        display: none; text-align: center; padding: 24px; color: #6b7f93;
+        font-size: 0.9rem; background: white; border: 1px dashed #dce8f5; border-radius: 16px;
+      }
+      .indice-vazio.visivel { display: block; }
+      .indice-vazio i { color: #ffab40; margin-right: 6px; }
+    </style>
+
+    <div class="indice-inteligente">
+      <div class="indice-topo">
+        <h3><i class="fas fa-compass" style="color:#00f0ff; margin-right:6px;"></i> Navegação Inteligente</h3>
+        <div class="indice-busca">
+          <i class="fas fa-search"></i>
+          <input type="text" id="indiceBusca" placeholder="Buscar solução, módulo ou serviço..." autocomplete="off" aria-label="Buscar no índice">
+          <button class="indice-limpar" id="indiceLimpar" aria-label="Limpar busca" title="Limpar busca"><i class="fas fa-times-circle"></i></button>
+        </div>
+      </div>
+
+      <div class="indice-grupos" id="indiceGrupos">
+
+        <!-- GESTÃO -->
+        <div class="indice-grupo">
+          <div class="indice-grupo-titulo"><span class="dot"></span> Sistemas de Gestão Empresarial</div>
+          <ul>
+            <li data-busca="autopecas automotivo varejo estoque nfce sebrae xml"><a href="#gestao"><i class="fas fa-cogs"></i> AutoPeças PRO</a></li>
+            <li data-busca="terapias integrativas saude clinica agenda holistica"><a href="#gestao"><i class="fas fa-spa"></i> Terapias Integrativas</a></li>
+            <li data-busca="grafica comunicacao visual orcamento precificacao"><a href="#gestao"><i class="fas fa-print"></i> Gráfica Fácil</a></li>
+            <li data-busca="marcenaria moveis planejados obras oficina mdf"><a href="#gestao"><i class="fas fa-tree"></i> MarcenariaPRO</a></li>
+            <li data-busca="restaurante lanchonete mesas comandas cozinha garcom"><a href="#gestao"><i class="fas fa-utensils"></i> GourmetSys</a></li>
+          </ul>
+        </div>
+
+        <!-- SST -->
+        <div class="indice-grupo">
+          <div class="indice-grupo-titulo rosa"><span class="dot"></span> Segurança do Trabalho</div>
+          <ul>
+            <li data-busca="sst seguranca trabalho epi cipa treinamento nr1 pgr pcmso aso"><a href="#sst"><i class="fas fa-hard-hat"></i> SST PRO Completo</a></li>
+          </ul>
+        </div>
+
+        <!-- FISCAL -->
+        <div class="indice-grupo">
+          <div class="indice-grupo-titulo roxo"><span class="dot"></span> Ferramentas Fiscais e Tributárias</div>
+          <ul>
+            <li data-busca="nfse nacional dps adn sefin certificado icp brasil assinatura"><a href="#fiscal"><i class="fas fa-file-signature"></i> Emissor NFS-e Nacional</a></li>
+            <li data-busca="validador nfe nfce xml reforma tributaria ibs cbs auditoria"><a href="#fiscal"><i class="fas fa-check-double"></i> Validador NF-e / NFC-e</a></li>
+            <li data-busca="split payment ibs cbs reforma tributaria marketplace simples nacional"><a href="#fiscal"><i class="fas fa-hand-holding-usd"></i> Calculadora Split Payment</a></li>
+            <li data-busca="icms st substituicao tributaria mva interestadual"><a href="#fiscal"><i class="fas fa-calculator"></i> Calculadora ICMS-ST</a></li>
+            <li data-busca="receita txt escrituracao fiscal planilha excel leiaute"><a href="#fiscal"><i class="fas fa-file-export"></i> Conversor Receita → TXT</a></li>
+          </ul>
+        </div>
+
+        <!-- CONVERSORES -->
+        <div class="indice-grupo">
+          <div class="indice-grupo-titulo verde"><span class="dot"></span> Conversores e Utilitários</div>
+          <ul>
+            <li data-busca="extrato ofx santander itau conciliacao bancaria contabilidade"><a href="#conversao"><i class="fas fa-university"></i> Conversor Extrato → OFX</a></li>
+            <li data-busca="planilha txt fiscal excel conversor leiaute posicional"><a href="#conversao"><i class="fas fa-file-pdf"></i> Planilha → TXT Fiscal</a></li>
+          </ul>
+        </div>
+
+        <!-- CONSULTORIA -->
+        <div class="indice-grupo">
+          <div class="indice-grupo-titulo laranja"><span class="dot"></span> Consultoria, Governança e Segurança</div>
+          <ul>
+            <li data-busca="contabil erp parametrizacao plano contas folha faturamento"><a href="#consultoria"><i class="fas fa-calculator"></i> Parametrização Contábil</a></li>
+            <li data-busca="ia inteligencia artificial prompt chatgpt gemini copilot"><a href="#consultoria"><i class="fas fa-robot"></i> Engenharia de Prompt</a></li>
+            <li data-busca="bi dashboard power bi data studio kpi indicadores"><a href="#consultoria"><i class="fas fa-chart-pie"></i> Dashboards & BI</a></li>
+            <li data-busca="integracao api rest soap webhook erp crm rpa middleware"><a href="#consultoria"><i class="fas fa-plug"></i> Integração entre Sistemas</a></li>
+            <li data-busca="governanca ti itil cobit lgpd iso 27001 risco"><a href="#consultoria"><i class="fas fa-shield-alt"></i> Governança em TI</a></li>
+            <li data-busca="infraestrutura servidor rede cloud aws azure gcp backup"><a href="#consultoria"><i class="fas fa-server"></i> Análise de Infraestrutura</a></li>
+            <li data-busca="forense digital pericia laudo evidencia fraude"><a href="#consultoria"><i class="fas fa-fingerprint"></i> Perícia Forense</a></li>
+            <li data-busca="ciberseguranca pentest siem firewall edr ameaca"><a href="#consultoria"><i class="fas fa-bug"></i> Cibersegurança</a></li>
+            <li data-busca="agil scrum kanban lean okr ci cd transformacao"><a href="#consultoria"><i class="fas fa-sync-alt"></i> Métodos Ágeis</a></li>
+          </ul>
+        </div>
+
+        <!-- DESTAQUES -->
+        <div class="indice-grupo indice-grupo-destaque">
+          <div class="indice-grupo-titulo laranja"><span class="dot"></span> Por que escolher a Th.One</div>
+          <ul>
+            <li data-busca="diferenciais 100 web offline pwa localstorage seguranca responsivo"><a href="#diferenciais"><i class="fas fa-star"></i> Diferenciais Técnicos</a></li>
+            <li data-busca="contato whatsapp email endereco renata ronaldo comercial"><a href="#contato"><i class="fas fa-address-book"></i> Fale Conosco</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="indice-vazio" id="indiceVazio">
+        <i class="fas fa-search-minus"></i> Nenhuma solução encontrada para "<span id="indiceTermo"></span>". Tente outro termo.
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const input = document.getElementById('indiceBusca');
+        const limpar = document.getElementById('indiceLimpar');
+        const vazio = document.getElementById('indiceVazio');
+        const termo = document.getElementById('indiceTermo');
+        const grupos = document.querySelectorAll('#indiceGrupos .indice-grupo');
+        const itens = document.querySelectorAll('#indiceGrupos li[data-busca]');
+
+        function normalizar(txt) {
+          return (txt || '').toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function filtrar() {
+          const q = normalizar(input.value.trim());
+          limpar.classList.toggle('visivel', q.length > 0);
+
+          let totalVisiveis = 0;
+          grupos.forEach(function (grupo) {
+            let visiveisNoGrupo = 0;
+            grupo.querySelectorAll('li[data-busca]').forEach(function (li) {
+              const alvo = normalizar(li.dataset.busca + ' ' + li.textContent);
+              const ok = !q || alvo.indexOf(q) !== -1;
+              li.classList.toggle('oculto', !ok);
+              if (ok) visiveisNoGrupo++;
+            });
+            grupo.style.display = visiveisNoGrupo === 0 ? 'none' : '';
+            totalVisiveis += visiveisNoGrupo;
+          });
+
+          vazio.classList.toggle('visivel', totalVisiveis === 0);
+          termo.textContent = input.value.trim();
+        }
+
+        input.addEventListener('input', filtrar);
+        limpar.addEventListener('click', function () {
+          input.value = '';
+          filtrar();
+          input.focus();
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { input.value = ''; filtrar(); }
+        });
+      })();
+    </script>
   </div>
 
   <!-- ================= SISTEMAS DE GESTÃO ================= -->
