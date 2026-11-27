@@ -48,7 +48,7 @@
 
   /* ================= CARDS ================= */
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .tool-card { background: #f8fbff; border: 1px solid #e2ecf5; border-radius: 24px; padding: 28px; transition: 0.3s; position: relative; overflow: hidden; }
+  .tool-card { background: #f8fbff; border: 1px solid #e2ecf5; border-radius: 24px; padding: 28px; transition: 0.3s; position: relative; overflow: hidden; scroll-margin-top: 30px; }
   .tool-card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 60%); opacity: 0; transition: 0.5s; pointer-events: none; }
   .tool-card:hover::after { opacity: 1; transform: scale(1.2); }
   .tool-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 240, 255, 0.12); border-color: #00f0ff; }
@@ -103,7 +103,7 @@
   .btn-voltar-secao i { font-size: 0.85rem; }
 
   /* ================= DESTAQUES ================= */
-  .destaque-box { background: linear-gradient(135deg, #f0f7ff, #e6f0fa); border-left: 6px solid #00f0ff; border-radius: 18px; padding: 24px 28px; margin: 24px 0; transition: 0.3s; }
+  .destaque-box { background: linear-gradient(135deg, #f0f7ff, #e6f0fa); border-left: 6px solid #00f0ff; border-radius: 18px; padding: 24px 28px; margin: 24px 0; transition: 0.3s; scroll-margin-top: 30px; }
   .destaque-box:hover { transform: translateX(6px); box-shadow: 0 10px 30px rgba(0,240,255,0.1); }
   .destaque-box h4 { color: #0b2b44; font-size: 1.1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
   .destaque-box h4 i { color: #00f0ff; }
@@ -111,7 +111,7 @@
 
   /* ================= COMPATIBILIDADE ================= */
   .compat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
-  .compat-item { background: white; border: 1px solid #e2ecf5; border-radius: 16px; padding: 18px; text-align: center; transition: 0.3s; }
+  .compat-item { background: white; border: 1px solid #e2ecf5; border-radius: 16px; padding: 18px; text-align: center; transition: 0.3s; scroll-margin-top: 30px; }
   .compat-item:hover { border-color: #00f0ff; box-shadow: 0 6px 16px rgba(0, 240, 255, 0.12); transform: translateY(-4px) scale(1.03); }
   .compat-item i { font-size: 1.8rem; color: #0f2e4f; margin-bottom: 10px; display: block; transition: 0.3s; }
   .compat-item:hover i { color: #00f0ff; transform: scale(1.15); }
@@ -147,224 +147,16 @@
   .btn-topo.visivel { opacity: 1; visibility: visible; transform: translateY(0); }
   .btn-topo:hover { background: #00f0ff; color: #020b17; transform: translateY(-4px) scale(1.08); box-shadow: 0 14px 34px rgba(0, 240, 255, 0.5); }
 
-  /* ================= ROBÔ TH.ONE — HUMANOIDE ================= */
-  #robo-thone {
-    position: fixed;
-    width: 70px;
-    height: 150px;
-    pointer-events: none;
-    z-index: 9998;
-    filter: drop-shadow(0 8px 16px rgba(0,240,255,0.35));
-    will-change: left, top;
-    transition: filter 0.3s;
-  }
-  #robo-thone .robo-wrap {
-    width: 100%; height: 100%;
-    position: relative;
-    transform-origin: bottom center;
-  }
-
-  /* Cabeça */
-  #robo-thone .cabeca {
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 42px; height: 38px;
-    background: linear-gradient(160deg, #f0faff 0%, #a8d8f0 55%, #6fa8c9 100%);
-    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
-    border: 2px solid #0b2b44;
-    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
-    z-index: 3;
-  }
-  #robo-thone .antena {
-    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
-    width: 2px; height: 10px; background: #0b2b44;
-  }
-  #robo-thone .antena::after {
-    content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #00f0ff; box-shadow: 0 0 8px #00f0ff, 0 0 14px rgba(0,240,255,0.6);
-    animation: roboBlink 1.6s ease-in-out infinite;
-  }
-  @keyframes roboBlink {
-    0%,100% { opacity: 1; box-shadow: 0 0 8px #00f0ff, 0 0 14px rgba(0,240,255,0.6); }
-    50% { opacity: 0.4; box-shadow: 0 0 3px #00f0ff; }
-  }
-  #robo-thone .olhos {
-    position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 7px;
-  }
-  #robo-thone .olho {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #a8ecff 30%, #00c8e0 70%, #008a9c 100%);
-    border: 1.2px solid #0b2b44;
-    position: relative;
-    box-shadow: 0 0 5px rgba(0,240,255,0.8);
-  }
-  #robo-thone .olho::after {
-    content: ''; position: absolute; top: 1.5px; left: 1.5px;
-    width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff;
-  }
-  #robo-thone .boca {
-    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-    width: 12px; height: 3px; border-radius: 0 0 8px 8px;
-    background: #0b2b44;
-  }
-  #robo-thone .orelha {
-    position: absolute; top: 15px; width: 6px; height: 11px;
-    background: linear-gradient(160deg, #6fa8c9, #0b2b44);
-    border-radius: 3px;
-  }
-  #robo-thone .orelha.esq { left: -6px; }
-  #robo-thone .orelha.dir { right: -6px; }
-
-  /* Pescoço */
-  #robo-thone .pescoco {
-    position: absolute; top: 36px; left: 50%; transform: translateX(-50%);
-    width: 14px; height: 6px;
-    background: #5fa8d3;
-    border: 2px solid #0b2b44;
-    border-radius: 3px;
-    z-index: 2;
-  }
-
-  /* Corpo (tronco humano) */
-  #robo-thone .corpo {
-    position: absolute; top: 42px; left: 50%; transform: translateX(-50%);
-    width: 32px; height: 42px;
-    background: linear-gradient(160deg, #f0faff 0%, #a8d8f0 55%, #6fa8c9 100%);
-    border-radius: 45% 45% 30% 30% / 30% 30% 25% 25%;
-    border: 2px solid #0b2b44;
-    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.08);
-    z-index: 2;
-  }
-  #robo-thone .coracao {
-    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-    width: 12px; height: 12px; border-radius: 50%;
-    background: radial-gradient(circle, #00f0ff 0%, #008a9c 100%);
-    box-shadow: 0 0 10px rgba(0,240,255,0.9);
-    animation: roboHeart 1.4s ease-in-out infinite;
-  }
-  @keyframes roboHeart {
-    0%,100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 8px rgba(0,240,255,0.8); }
-    50% { transform: translateX(-50%) scale(1.2); box-shadow: 0 0 18px rgba(0,240,255,1); }
-  }
-
-  /* Braços */
-  #robo-thone .braco {
-    position: absolute; top: 46px; width: 8px; height: 34px;
-    background: linear-gradient(160deg, #a8d8f0, #6fa8c9);
-    border: 2px solid #0b2b44;
-    border-radius: 5px;
-    transform-origin: top center;
-    z-index: 1;
-  }
-  #robo-thone .braco.esq { left: 12px; animation: roboArmSwing 1s ease-in-out infinite alternate; }
-  #robo-thone .braco.dir { right: 12px; animation: roboArmSwing 1s ease-in-out infinite alternate-reverse; }
-  @keyframes roboArmSwing {
-    0% { transform: rotate(-22deg); }
-    100% { transform: rotate(22deg); }
-  }
-  #robo-thone .mao {
-    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #0b2b44;
-    border: 1.5px solid #a8d8f0;
-  }
-
-  /* Pernas */
-  #robo-thone .perna {
-    position: absolute; top: 82px; width: 9px; height: 34px;
-    background: linear-gradient(160deg, #a8d8f0, #6fa8c9);
-    border: 2px solid #0b2b44;
-    border-radius: 5px;
-    transform-origin: top center;
-    z-index: 1;
-  }
-  #robo-thone .perna.esq { left: 20px; animation: roboLegWalk 0.8s ease-in-out infinite alternate; }
-  #robo-thone .perna.dir { right: 20px; animation: roboLegWalk 0.8s ease-in-out infinite alternate-reverse; }
-  @keyframes roboLegWalk {
-    0% { transform: rotate(-16deg); }
-    100% { transform: rotate(16deg); }
-  }
-  #robo-thone .pe {
-    position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
-    width: 12px; height: 6px; border-radius: 3px;
-    background: #0b2b44;
-    border: 1.5px solid #a8d8f0;
-  }
-
-  /* Balão de fala */
-  #robo-thone .balao {
-    position: absolute;
-    top: -36px; left: 50%; transform: translateX(-50%);
-    background: #fff;
-    color: #0b2b44;
-    font-size: 11px; font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 10px;
-    border: 2px solid #00f0ff;
-    box-shadow: 0 6px 18px rgba(0,240,255,0.3);
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.25s;
-    z-index: 10;
-  }
-  #robo-thone .balao::after {
-    content: '';
-    position: absolute;
-    bottom: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
-    width: 8px; height: 8px;
-    background: #fff;
-    border-right: 2px solid #00f0ff;
-    border-bottom: 2px solid #00f0ff;
-  }
-  #robo-thone .balao.visivel { opacity: 1; top: -42px; }
-
-  /* Controles do robô */
-  .robo-controle {
-    position: fixed;
-    bottom: 24px; left: 90px;
-    display: flex; gap: 8px;
-    z-index: 999;
-  }
-  .robo-controle button {
-    background: #020b17; color: #00f0ff;
-    border: 1px solid #00f0ff;
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem;
-    transition: 0.2s;
-    box-shadow: 0 4px 14px rgba(0,240,255,0.25);
-  }
-  .robo-controle button:hover {
-    background: #00f0ff; color: #020b17;
-    transform: translateY(-2px) scale(1.08);
-  }
-  .robo-controle button.ativo {
-    background: #00f0ff; color: #020b17;
-  }
-
-  @media (max-width: 700px) {
-    #robo-thone { width: 56px; height: 120px; }
-    #robo-thone .cabeca { width: 34px; height: 30px; }
-    #robo-thone .pescoco { top: 28px; }
-    #robo-thone .corpo { width: 26px; height: 34px; top: 33px; }
-    #robo-thone .braco { top: 37px; height: 26px; }
-    #robo-thone .braco.esq { left: 9px; }
-    #robo-thone .braco.dir { right: 9px; }
-    #robo-thone .perna { top: 65px; height: 27px; }
-    #robo-thone .perna.esq { left: 16px; }
-    #robo-thone .perna.dir { right: 16px; }
-    .robo-controle { left: 70px; bottom: 16px; }
-    .robo-controle button { width: 32px; height: 32px; font-size: 0.75rem; }
-  }
-
   /* ================= ANIMAÇÕES ================= */
   @keyframes pulseGlow { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
   @keyframes neonFlicker { 0%, 100% { text-shadow: 0 0 30px rgba(0, 240, 255, 0.4); } 50% { text-shadow: 0 0 50px rgba(0, 240, 255, 0.9), 0 0 20px rgba(0,240,255,0.6); } }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes destaquePulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,240,255,0.6); transform: translateY(0); }
+    50% { box-shadow: 0 0 0 12px rgba(0,240,255,0); transform: translateY(-4px); }
+    100% { box-shadow: 0 0 0 0 rgba(0,240,255,0); transform: translateY(0); }
+  }
+  .destaque-flash { animation: destaquePulse 1.4s ease-out 1; border-color: #00f0ff !important; }
 
   /* ================= RESPONSIVIDADE ================= */
   @media (max-width: 700px) {
@@ -386,7 +178,7 @@
   @media print {
     body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .folder { box-shadow: none; border-radius: 0; max-width: 100%; width: 100%; }
-    .btn-imprimir, .btn-topo, .btn-saiba-mais, .btn-voltar-secao, #robo-thone, .robo-controle { display: none; }
+    .btn-imprimir, .btn-topo, .btn-saiba-mais, .btn-voltar-secao { display: none; }
     .tool-card:hover { transform: none; box-shadow: none; }
     .tool-card { break-inside: avoid; }
     .secao { break-inside: avoid; }
@@ -402,16 +194,6 @@
     .bloco-final { page-break-before: always; page-break-inside: avoid; break-inside: avoid; padding-top: 20px; }
     .bloco-final .destaque-box { margin-top: 0; }
   }
-
-  /* Animação de caminhada do robô */
-  #robo-thone.andando .braco.esq { animation: roboArmSwing 0.5s ease-in-out infinite alternate; }
-  #robo-thone.andando .braco.dir { animation: roboArmSwing 0.5s ease-in-out infinite alternate-reverse; }
-  #robo-thone.andando .perna.esq { animation: roboLegWalk 0.45s ease-in-out infinite alternate; }
-  #robo-thone.andando .perna.dir { animation: roboLegWalk 0.45s ease-in-out infinite alternate-reverse; }
-  #robo-thone:not(.andando) .braco.esq { animation: none; transform: rotate(8deg); }
-  #robo-thone:not(.andando) .braco.dir { animation: none; transform: rotate(-8deg); }
-  #robo-thone:not(.andando) .perna.esq { animation: none; transform: rotate(0deg); }
-  #robo-thone:not(.andando) .perna.dir { animation: none; transform: rotate(0deg); }
 </style>
 </head>
 <body>
@@ -423,36 +205,6 @@
 <button class="btn-topo" id="btnTopo" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Voltar ao topo">
   <i class="fas fa-arrow-up"></i>
 </button>
-
-<!-- ================= ROBÔ TH.ONE ================= -->
-<div id="robo-thone">
-  <div class="balao" id="roboBalao">Olá! 👋</div>
-  <div class="robo-wrap">
-    <div class="cabeca">
-      <div class="antena"></div>
-      <div class="orelha esq"></div>
-      <div class="orelha dir"></div>
-      <div class="olhos">
-        <div class="olho"></div>
-        <div class="olho"></div>
-      </div>
-      <div class="boca"></div>
-    </div>
-    <div class="pescoco"></div>
-    <div class="corpo">
-      <div class="coracao"></div>
-    </div>
-    <div class="braco esq"><div class="mao"></div></div>
-    <div class="braco dir"><div class="mao"></div></div>
-    <div class="perna esq"><div class="pe"></div></div>
-    <div class="perna dir"><div class="pe"></div></div>
-  </div>
-</div>
-
-<div class="robo-controle">
-  <button id="roboBtnPasseia" class="ativo" title="Passear livremente" aria-label="Passear livremente"><i class="fas fa-route"></i></button>
-  <button id="roboBtnEsconde" title="Esconder robô" aria-label="Esconder robô"><i class="fas fa-eye-slash"></i></button>
-</div>
 
 <div class="folder">
 
@@ -576,23 +328,23 @@
           <div class="indice-grupo-titulo"><span class="dot"></span> Sistemas de Gestão Empresarial</div>
           <ul>
             <li data-busca="autopecas automotivo varejo estoque nfce sebrae xml">
-              <a href="#gestao"><i class="fas fa-cogs"></i> AutoPeças PRO</a>
+              <a href="#card-autopecas"><i class="fas fa-cogs"></i> AutoPeças PRO</a>
               <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o AutoPecas PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="terapias integrativas saude clinica agenda holistica">
-              <a href="#gestao"><i class="fas fa-spa"></i> Terapias Integrativas</a>
+              <a href="#card-terapias"><i class="fas fa-spa"></i> Terapias Integrativas</a>
               <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o sistema de Terapias Integrativas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="grafica comunicacao visual orcamento precificacao">
-              <a href="#gestao"><i class="fas fa-print"></i> Gráfica Fácil</a>
+              <a href="#card-grafica"><i class="fas fa-print"></i> Gráfica Fácil</a>
               <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o sistema Grafica Facil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="marcenaria moveis planejados obras oficina mdf">
-              <a href="#gestao"><i class="fas fa-tree"></i> MarcenariaPRO</a>
+              <a href="#card-marcenaria"><i class="fas fa-tree"></i> MarcenariaPRO</a>
               <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre o MarcenariaPRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="restaurante lanchonete mesas comandas cozinha garcom">
-              <a href="#gestao"><i class="fas fa-utensils"></i> GourmetSys</a>
+              <a href="#card-gourmetsys"><i class="fas fa-utensils"></i> GourmetSys</a>
               <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre o GourmetSys."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -602,7 +354,7 @@
           <div class="indice-grupo-titulo rosa"><span class="dot"></span> Segurança do Trabalho</div>
           <ul>
             <li data-busca="sst seguranca trabalho epi cipa treinamento nr1 pgr pcmso aso">
-              <a href="#sst"><i class="fas fa-hard-hat"></i> SST PRO Completo</a>
+              <a href="#card-sst"><i class="fas fa-hard-hat"></i> SST PRO Completo</a>
               <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre o SST PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -612,23 +364,23 @@
           <div class="indice-grupo-titulo roxo"><span class="dot"></span> Ferramentas Fiscais e Tributárias</div>
           <ul>
             <li data-busca="nfse nacional dps adn sefin certificado icp brasil assinatura">
-              <a href="#fiscal"><i class="fas fa-file-signature"></i> Emissor NFS-e Nacional</a>
+              <a href="#card-nfse"><i class="fas fa-file-signature"></i> Emissor NFS-e Nacional</a>
               <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o Emissor NFS-e Nacional."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="validador nfe nfce xml reforma tributaria ibs cbs auditoria">
-              <a href="#fiscal"><i class="fas fa-check-double"></i> Validador NF-e / NFC-e</a>
+              <a href="#card-validador"><i class="fas fa-check-double"></i> Validador NF-e / NFC-e</a>
               <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Validador NF-e / NFC-e."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="split payment ibs cbs reforma tributaria marketplace simples nacional">
-              <a href="#fiscal"><i class="fas fa-hand-holding-usd"></i> Calculadora Split Payment</a>
+              <a href="#card-split"><i class="fas fa-hand-holding-usd"></i> Calculadora Split Payment</a>
               <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre a Calculadora Split Payment."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="icms st substituicao tributaria mva interestadual">
-              <a href="#fiscal"><i class="fas fa-calculator"></i> Calculadora ICMS-ST</a>
+              <a href="#card-icms"><i class="fas fa-calculator"></i> Calculadora ICMS-ST</a>
               <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre a Calculadora ICMS-ST."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="receita txt escrituracao fiscal planilha excel leiaute">
-              <a href="#fiscal"><i class="fas fa-file-export"></i> Conversor Receita → TXT</a>
+              <a href="#card-receita"><i class="fas fa-file-export"></i> Conversor Receita → TXT</a>
               <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Receita para TXT."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -638,11 +390,11 @@
           <div class="indice-grupo-titulo verde"><span class="dot"></span> Conversores e Utilitários</div>
           <ul>
             <li data-busca="extrato ofx santander itau conciliacao bancaria contabilidade">
-              <a href="#conversao"><i class="fas fa-university"></i> Conversor Extrato → OFX</a>
+              <a href="#card-ofx"><i class="fas fa-university"></i> Conversor Extrato → OFX</a>
               <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Extrato para OFX."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="planilha txt fiscal excel conversor leiaute posicional">
-              <a href="#conversao"><i class="fas fa-file-pdf"></i> Planilha → TXT Fiscal</a>
+              <a href="#card-planilha"><i class="fas fa-file-pdf"></i> Planilha → TXT Fiscal</a>
               <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Conversor Planilha para TXT Fiscal."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -652,39 +404,39 @@
           <div class="indice-grupo-titulo laranja"><span class="dot"></span> Consultoria, Governança e Segurança</div>
           <ul>
             <li data-busca="contabil erp parametrizacao plano contas folha faturamento">
-              <a href="#consultoria"><i class="fas fa-calculator"></i> Parametrização Contábil</a>
+              <a href="#card-parametrizacao"><i class="fas fa-calculator"></i> Parametrização Contábil</a>
               <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre Parametrizacao Contabil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="ia inteligencia artificial prompt chatgpt gemini copilot">
-              <a href="#consultoria"><i class="fas fa-robot"></i> Engenharia de Prompt</a>
+              <a href="#card-prompt"><i class="fas fa-robot"></i> Engenharia de Prompt</a>
               <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Engenharia de Prompt."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="bi dashboard power bi data studio kpi indicadores">
-              <a href="#consultoria"><i class="fas fa-chart-pie"></i> Dashboards & BI</a>
+              <a href="#card-dashboards"><i class="fas fa-chart-pie"></i> Dashboards & BI</a>
               <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Dashboards e BI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="integracao api rest soap webhook erp crm rpa middleware">
-              <a href="#consultoria"><i class="fas fa-plug"></i> Integração entre Sistemas</a>
+              <a href="#card-integracao"><i class="fas fa-plug"></i> Integração entre Sistemas</a>
               <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Integracao entre Sistemas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="governanca ti itil cobit lgpd iso 27001 risco">
-              <a href="#consultoria"><i class="fas fa-shield-alt"></i> Governança em TI</a>
+              <a href="#card-governanca"><i class="fas fa-shield-alt"></i> Governança em TI</a>
               <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre Governanca em TI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="infraestrutura servidor rede cloud aws azure gcp backup">
-              <a href="#consultoria"><i class="fas fa-server"></i> Análise de Infraestrutura</a>
+              <a href="#card-infraestrutura"><i class="fas fa-server"></i> Análise de Infraestrutura</a>
               <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Analise de Infraestrutura."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="forense digital pericia laudo evidencia fraude">
-              <a href="#consultoria"><i class="fas fa-fingerprint"></i> Perícia Forense</a>
+              <a href="#card-forense"><i class="fas fa-fingerprint"></i> Perícia Forense</a>
               <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre Pericia Forense."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="ciberseguranca pentest siem firewall edr ameaca">
-              <a href="#consultoria"><i class="fas fa-bug"></i> Cibersegurança</a>
+              <a href="#card-ciberseguranca"><i class="fas fa-bug"></i> Cibersegurança</a>
               <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Ciberseguranca."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="agil scrum kanban lean okr ci cd transformacao">
-              <a href="#consultoria"><i class="fas fa-sync-alt"></i> Métodos Ágeis</a>
+              <a href="#card-ageis"><i class="fas fa-sync-alt"></i> Métodos Ágeis</a>
               <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Metodos Ageis."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -694,11 +446,11 @@
           <div class="indice-grupo-titulo laranja"><span class="dot"></span> Por que escolher a Th.One</div>
           <ul>
             <li data-busca="diferenciais 100 web offline pwa localstorage seguranca responsivo">
-              <a href="#diferenciais"><i class="fas fa-star"></i> Diferenciais Técnicos</a>
+              <a href="#card-diferenciais"><i class="fas fa-star"></i> Diferenciais Técnicos</a>
               <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre os Diferenciais Tecnicos da Th.One."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
             <li data-busca="contato whatsapp email endereco renata ronaldo comercial">
-              <a href="#contato"><i class="fas fa-address-book"></i> Fale Conosco</a>
+              <a href="#card-contato"><i class="fas fa-address-book"></i> Fale Conosco</a>
               <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de falar com a equipe Th.One."><i class="fas fa-comment-dots"></i> Saiba mais</button>
             </li>
           </ul>
@@ -766,7 +518,7 @@
       </div>
     </div>
     <div class="cards-grid">
-      <div class="tool-card">
+      <div class="tool-card" id="card-autopecas">
         <span class="icone"><i class="fas fa-cogs"></i></span>
         <div class="subtitulo">Varejo Automotivo</div>
         <h3>AutoPeças PRO</h3>
@@ -782,7 +534,7 @@
         </ul>
         <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o AutoPecas PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card verde">
+      <div class="tool-card verde" id="card-terapias">
         <span class="icone"><i class="fas fa-spa"></i></span>
         <div class="subtitulo">Saúde Integrativa</div>
         <h3>Th.One Terapias Integrativas</h3>
@@ -799,7 +551,7 @@
         </ul>
         <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o sistema de Terapias Integrativas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card roxo">
+      <div class="tool-card roxo" id="card-grafica">
         <span class="icone"><i class="fas fa-print"></i></span>
         <div class="subtitulo">Gráfica & Comunicação Visual</div>
         <h3>Th.One Gráfica Fácil</h3>
@@ -815,7 +567,7 @@
         </ul>
         <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o sistema Grafica Facil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card marrom">
+      <div class="tool-card marrom" id="card-marcenaria">
         <span class="icone"><i class="fas fa-tree"></i></span>
         <div class="subtitulo">Marcenaria & Móveis Planejados</div>
         <h3>MarcenariaPRO</h3>
@@ -831,7 +583,7 @@
         </ul>
         <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre o MarcenariaPRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card laranja">
+      <div class="tool-card laranja" id="card-gourmetsys">
         <span class="icone"><i class="fas fa-utensils"></i></span>
         <div class="subtitulo">Restaurantes & Lanchonetes</div>
         <h3>GourmetSys</h3>
@@ -861,7 +613,7 @@
       </div>
     </div>
     <div class="cards-grid">
-      <div class="tool-card rosa" style="grid-column: 1 / -1;">
+      <div class="tool-card rosa" id="card-sst" style="grid-column: 1 / -1;">
         <span class="icone"><i class="fas fa-shield-virus"></i></span>
         <div class="subtitulo">Segurança, Saúde Ocupacional e Meio Ambiente</div>
         <h3>SST PRO — Gestão de Segurança do Trabalho</h3>
@@ -899,7 +651,7 @@
       </div>
     </div>
     <div class="cards-grid">
-      <div class="tool-card roxo">
+      <div class="tool-card roxo" id="card-nfse">
         <span class="icone"><i class="fas fa-file-signature"></i></span>
         <div class="subtitulo">NFS-e Padrão Nacional</div>
         <h3>Th.One Emissor NFS-e Nacional</h3>
@@ -916,7 +668,7 @@
         </ul>
         <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o Emissor NFS-e Nacional."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card">
+      <div class="tool-card" id="card-validador">
         <span class="icone"><i class="fas fa-check-double"></i></span>
         <div class="subtitulo">Auditoria Fiscal</div>
         <h3>Validador NF-e / NFC-e / NFS-e</h3>
@@ -933,7 +685,7 @@
         </ul>
         <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Validador NF-e / NFC-e."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card roxo">
+      <div class="tool-card roxo" id="card-split">
         <span class="icone"><i class="fas fa-hand-holding-usd"></i></span>
         <div class="subtitulo">Reforma Tributária 2026</div>
         <h3>Calculadora Split Payment (IBS/CBS)</h3>
@@ -950,7 +702,7 @@
         </ul>
         <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre a Calculadora Split Payment."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card laranja">
+      <div class="tool-card laranja" id="card-icms">
         <span class="icone"><i class="fas fa-calculator"></i></span>
         <div class="subtitulo">Substituição Tributária</div>
         <h3>Calculadora ICMS-ST</h3>
@@ -965,7 +717,7 @@
         </ul>
         <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre a Calculadora ICMS-ST."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card verde">
+      <div class="tool-card verde" id="card-receita">
         <span class="icone"><i class="fas fa-file-export"></i></span>
         <div class="subtitulo">Escrituração Fiscal</div>
         <h3>Conversor Receita  → TXT</h3>
@@ -995,7 +747,7 @@
       </div>
     </div>
     <div class="cards-grid">
-      <div class="tool-card verde">
+      <div class="tool-card verde" id="card-ofx">
         <span class="icone"><i class="fas fa-university"></i></span>
         <div class="subtitulo">Conciliação Bancária</div>
         <h3>Conversor Extrato → OFX</h3>
@@ -1011,7 +763,7 @@
         </ul>
         <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Extrato para OFX."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card">
+      <div class="tool-card" id="card-planilha">
         <span class="icone"><i class="fas fa-file-pdf"></i></span>
         <div class="subtitulo">Automação de Planilhas</div>
         <h3>Converter Planilha → TXT Fiscal</h3>
@@ -1040,7 +792,7 @@
       </div>
     </div>
     <div class="cards-grid">
-      <div class="tool-card rosa">
+      <div class="tool-card rosa" id="card-parametrizacao">
         <span class="icone"><i class="fas fa-calculator"></i></span>
         <div class="subtitulo">Consultoria Contábil</div>
         <h3>Parametrização de Sistemas Contábeis</h3>
@@ -1055,7 +807,7 @@
         </ul>
         <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre Parametrizacao Contabil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card roxo">
+      <div class="tool-card roxo" id="card-prompt">
         <span class="icone"><i class="fas fa-robot"></i></span>
         <div class="subtitulo">Inteligência Artificial</div>
         <h3>Engenharia de Prompt</h3>
@@ -1070,7 +822,7 @@
         </ul>
         <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Engenharia de Prompt."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card laranja">
+      <div class="tool-card laranja" id="card-dashboards">
         <span class="icone"><i class="fas fa-chart-pie"></i></span>
         <div class="subtitulo">Business Intelligence</div>
         <h3>Formatação e Criação de Dashboards</h3>
@@ -1085,7 +837,7 @@
         </ul>
         <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Dashboards e BI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card">
+      <div class="tool-card" id="card-integracao">
         <span class="icone"><i class="fas fa-plug"></i></span>
         <div class="subtitulo">Soluções de Integração</div>
         <h3>Criação de Soluções Digitais para Integração entre Sistemas</h3>
@@ -1100,7 +852,7 @@
         </ul>
         <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Integracao entre Sistemas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card verde">
+      <div class="tool-card verde" id="card-governanca">
         <span class="icone"><i class="fas fa-shield-alt"></i></span>
         <div class="subtitulo">Governança & Compliance</div>
         <h3>Governança em TI</h3>
@@ -1115,7 +867,7 @@
         </ul>
         <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre Governanca em TI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card laranja">
+      <div class="tool-card laranja" id="card-infraestrutura">
         <span class="icone"><i class="fas fa-server"></i></span>
         <div class="subtitulo">Infraestrutura</div>
         <h3>Análise de Infraestrutura</h3>
@@ -1130,7 +882,7 @@
         </ul>
         <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Analise de Infraestrutura."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card marrom">
+      <div class="tool-card marrom" id="card-forense">
         <span class="icone"><i class="fas fa-fingerprint"></i></span>
         <div class="subtitulo">Forense Digital</div>
         <h3>Perícia Forense Computacional</h3>
@@ -1145,7 +897,7 @@
         </ul>
         <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre Pericia Forense."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card">
+      <div class="tool-card" id="card-ciberseguranca">
         <span class="icone"><i class="fas fa-bug"></i></span>
         <div class="subtitulo">Segurança Ofensiva e Defensiva</div>
         <h3>Cibersegurança e Prevenção de Ameaças</h3>
@@ -1160,7 +912,7 @@
         </ul>
         <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Ciberseguranca."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
-      <div class="tool-card roxo">
+      <div class="tool-card roxo" id="card-ageis">
         <span class="icone"><i class="fas fa-sync-alt"></i></span>
         <div class="subtitulo">Transformação Ágil</div>
         <h3>Implementação de Serviços e Melhoria de Processos com Métodos Ágeis</h3>
@@ -1188,7 +940,7 @@
         <p>Características comuns a todos os sistemas da suíte Th.One</p>
       </div>
     </div>
-    <div class="destaque-box">
+    <div class="destaque-box" id="card-diferenciais">
       <h4><i class="fas fa-laptop-house"></i> 100% Web, sem instalação</h4>
       <p>Todos os sistemas rodam diretamente no navegador (Chrome, Edge, Firefox ou Safari). Basta abrir o arquivo HTML e usar — sem servidor, sem instalação, sem dependências externas.</p>
     </div>
@@ -1225,7 +977,7 @@
 
   <!-- ================= CONTRACAPA ================= -->
   <div class="rodape" id="contato">
-    <div class="rodape-content">
+    <div class="rodape-content" id="card-contato">
       <img src="logo.png" alt="Th.One" class="logo-rodape" onerror="this.style.display='none';">
       <h3>Th.One Sistemas Inteligentes</h3>
       <div class="dev">Dev Ronaldo Lima de Oliveira</div>
@@ -1315,160 +1067,24 @@
       });
     }
 
-    /* ================= ROBÔ TH.ONE — HUMANOIDE ================= */
-    const robo = document.getElementById('robo-thone');
-    const balao = document.getElementById('roboBalao');
-    const btnPasseia = document.getElementById('roboBtnPasseia');
-    const btnEsconde = document.getElementById('roboBtnEsconde');
-
-    const W_ROBO = 70, H_ROBO = 150;
-    let roboX = window.innerWidth * 0.5 - W_ROBO / 2;
-    let roboY = window.innerHeight - H_ROBO - 40;
-    let alvoX = roboX;
-    let alvoY = roboY;
-    let modo = 'passeia';
-    let frameId = null;
-    let balaoTimer = null;
-    let passeioTimer = null;
-    let direcaoOlhar = 1;
-
-    function mostrarBalao(txt) {
-      balao.textContent = txt;
-      balao.classList.add('visivel');
-      clearTimeout(balaoTimer);
-      balaoTimer = setTimeout(function () {
-        balao.classList.remove('visivel');
-      }, 2800);
-    }
-
-    function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
-
-    function animar() {
-      const dx = alvoX - roboX;
-      const dy = alvoY - roboY;
-      const distancia = Math.sqrt(dx * dx + dy * dy);
-      const velocidade = 2.4;
-
-      if (distancia > 3) {
-        const passo = Math.min(velocidade, distancia);
-        roboX += (dx / distancia) * passo;
-        roboY += (dy / distancia) * passo;
-        if (Math.abs(dx) > 0.5) direcaoOlhar = dx > 0 ? 1 : -1;
-        const wrap = robo.querySelector('.robo-wrap');
-        wrap.style.transform = 'scaleX(' + direcaoOlhar + ')';
-        robo.classList.add('andando');
-      } else {
-        roboX = alvoX;
-        roboY = alvoY;
-        robo.classList.remove('andando');
-        if (modo === 'indo') {
-          modo = 'parado';
-          mostrarBalao('Cheguei! 👋');
-          clearTimeout(passeioTimer);
-          passeioTimer = setTimeout(function () {
-            if (modo === 'parado') {
-              modo = 'passeia';
-              escolherNovoPasseio();
-            }
-          }, 2500);
-        }
-      }
-
-      robo.style.left = roboX + 'px';
-      robo.style.top = roboY + 'px';
-      frameId = requestAnimationFrame(animar);
-    }
-
-    function escolherNovoPasseio() {
-      alvoX = 40 + Math.random() * (window.innerWidth - W_ROBO - 80);
-      alvoY = 60 + Math.random() * (window.innerHeight - H_ROBO - 120);
-      modo = 'passeia';
-    }
-
-    function iniciarPasseio() {
-      pararPasseio();
-      escolherNovoPasseio();
-      passeioTimer = setInterval(function () {
-        if (modo === 'passeia') {
-          escolherNovoPasseio();
-        }
-      }, 4000);
-    }
-
-    function pararPasseio() {
-      if (passeioTimer) { clearInterval(passeioTimer); passeioTimer = null; }
-    }
-
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('.robo-controle')) return;
-      if (modo === 'escondido') return;
-
-      const rect = robo.getBoundingClientRect();
-      if (e.clientX >= rect.left && e.clientX <= rect.right &&
-          e.clientY >= rect.top && e.clientY <= rect.bottom) {
-        const frasesClique = [
-          'Oi! 👋', 'Que bom te ver!', 'Posso ajudar?',
-          'Clique em Saiba Mais!', 'Sou o Th.One Bot 🤖'
-        ];
-        mostrarBalao(frasesClique[Math.floor(Math.random() * frasesClique.length)]);
-        return;
-      }
-
-      alvoX = limitar(e.clientX - W_ROBO / 2, 8, window.innerWidth - W_ROBO - 8);
-      alvoY = limitar(e.clientY - H_ROBO / 2, 8, window.innerHeight - H_ROBO - 8);
-      modo = 'indo';
-      pararPasseio();
-
-      if (Math.random() < 0.6) {
-        mostrarBalao('Indo até você! 🚶');
-      }
-    });
-
-    btnPasseia.addEventListener('click', function () {
-      if (modo === 'escondido') return;
-      modo = 'passeia';
-      btnPasseia.classList.add('ativo');
-      iniciarPasseio();
-      mostrarBalao('Vou passear! 🚶');
-    });
-
-    btnEsconde.addEventListener('click', function () {
-      if (modo === 'escondido') {
-        modo = 'passeia';
-        robo.style.opacity = '1';
-        robo.style.visibility = 'visible';
-        btnEsconde.innerHTML = '<i class="fas fa-eye-slash"></i>';
-        btnEsconde.title = 'Esconder robô';
-        iniciarPasseio();
-        mostrarBalao('Voltei! 🤖');
-      } else {
-        modo = 'escondido';
-        robo.style.opacity = '0';
-        robo.style.visibility = 'hidden';
-        btnEsconde.innerHTML = '<i class="fas fa-eye"></i>';
-        btnEsconde.title = 'Mostrar robô';
-        pararPasseio();
-      }
-    });
-
-    [btnPasseia, btnEsconde].forEach(function (b) {
-      b.addEventListener('mousedown', function (e) { e.stopPropagation(); });
-    });
-
-    robo.style.left = roboX + 'px';
-    robo.style.top = roboY + 'px';
-    iniciarPasseio();
-    animar();
-
-    setTimeout(function () {
-      mostrarBalao('Olá! 👋 Clique em qualquer lugar!');
-    }, 1200);
-
-    window.addEventListener('resize', function () {
-      roboX = limitar(roboX, 8, window.innerWidth - W_ROBO - 8);
-      roboY = limitar(roboY, 8, window.innerHeight - H_ROBO - 8);
-      alvoX = limitar(alvoX, 8, window.innerWidth - W_ROBO - 8);
-      alvoY = limitar(alvoY, 8, window.innerHeight - H_ROBO - 8);
+    // Destaque visual ao clicar em um item do índice
+    document.querySelectorAll('.indice-grupo ul li a[href^="#card-"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const id = link.getAttribute('href').replace('#', '');
+        const alvo = document.getElementById(id);
+        if (!alvo) return;
+        // Remove destaque anterior
+        document.querySelectorAll('.destaque-flash').forEach(function (el) {
+          el.classList.remove('destaque-flash');
+        });
+        // Aplica novo destaque após o scroll começar
+        setTimeout(function () {
+          alvo.classList.add('destaque-flash');
+          setTimeout(function () {
+            alvo.classList.remove('destaque-flash');
+          }, 1600);
+        }, 350);
+      });
     });
   })();
 </script>
