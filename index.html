@@ -7,22 +7,24 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
-  body { background: #eef2f7; padding: 24px; color: #1f2937; line-height: 1.6; }
+  body { background: #eef2f7; padding: 24px; color: #1f2937; line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
   .folder { max-width: 1100px; margin: 0 auto; background: white; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,20,50,0.15); }
 
   /* ================= CAPA ================= */
   .capa { background: linear-gradient(145deg, #020b17 0%, #0a1f38 50%, #0f2e4f 100%); color: white; padding: 60px 50px 50px; position: relative; overflow: hidden; }
-  .capa::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, transparent 70%); border-radius: 50%; }
-  .capa::after { content: ''; position: absolute; bottom: -150px; left: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%); border-radius: 50%; }
+  .capa::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, transparent 70%); border-radius: 50%; animation: pulseGlow 6s ease-in-out infinite; }
+  .capa::after { content: ''; position: absolute; bottom: -150px; left: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%); border-radius: 50%; animation: pulseGlow 8s ease-in-out infinite reverse; }
   .capa-content { position: relative; z-index: 1; }
   .logo-container { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
-  .logo-img { max-width: 160px; height: auto; border-radius: 16px; border: 1px solid rgba(0, 240, 255, 0.25); box-shadow: 0 0 30px rgba(0, 240, 255, 0.08); }
+  .logo-img { max-width: 160px; height: auto; border-radius: 16px; border: 1px solid rgba(0, 240, 255, 0.25); box-shadow: 0 0 30px rgba(0, 240, 255, 0.08); transition: 0.3s; }
+  .logo-img:hover { box-shadow: 0 0 50px rgba(0, 240, 255, 0.35); transform: scale(1.03); }
   .logo-fallback { display: flex; align-items: center; justify-content: center; width: 160px; height: 160px; background: rgba(0, 240, 255, 0.04); border: 1px dashed rgba(0, 240, 255, 0.3); border-radius: 16px; color: #00f0ff; font-size: 0.8rem; text-align: center; padding: 10px; flex-direction: column; gap: 8px; }
   .capa h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; line-height: 1.15; }
-  .capa h1 span { color: #00f0ff; text-shadow: 0 0 30px rgba(0, 240, 255, 0.4); }
+  .capa h1 span { color: #00f0ff; text-shadow: 0 0 30px rgba(0, 240, 255, 0.4); animation: neonFlicker 4s ease-in-out infinite; }
   .capa .tagline { font-size: 1.15rem; opacity: 0.95; max-width: 680px; margin-bottom: 36px; color: #b8d4ec; text-align: justify; }
   .capa .meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
-  .capa .meta-item { display: flex; align-items: center; gap: 8px; background: rgba(0, 240, 255, 0.07); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(0, 240, 255, 0.15); backdrop-filter: blur(4px); color: #a8cbe8; }
+  .capa .meta-item { display: flex; align-items: center; gap: 8px; background: rgba(0, 240, 255, 0.07); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(0, 240, 255, 0.15); backdrop-filter: blur(4px); color: #a8cbe8; transition: 0.3s; }
+  .capa .meta-item:hover { background: rgba(0, 240, 255, 0.15); border-color: #00f0ff; transform: translateY(-2px); }
 
   /* ================= ÍNDICE ================= */
   .indice { background: #f8fbff; border-bottom: 1px solid #e6edf5; padding: 24px 50px; }
@@ -33,9 +35,10 @@
   .indice ul li a i { font-size: 0.9rem; }
 
   /* ================= SEÇÕES ================= */
-  .secao { padding: 50px 50px 30px; }
+  .secao { padding: 50px 50px 30px; animation: fadeUp 0.8s ease-out both; position: relative; }
   .secao-titulo { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; padding-bottom: 18px; border-bottom: 3px solid #e6edf5; }
-  .secao-titulo .icon-box { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, #0f2e4f, #020b17); color: #00f0ff; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; border: 1px solid rgba(0, 240, 255, 0.2); box-shadow: 0 8px 20px rgba(0, 240, 255, 0.08); }
+  .secao-titulo .icon-box { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, #0f2e4f, #020b17); color: #00f0ff; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; border: 1px solid rgba(0, 240, 255, 0.2); box-shadow: 0 8px 20px rgba(0, 240, 255, 0.08); transition: 0.4s; }
+  .secao-titulo .icon-box:hover { transform: rotate(-8deg) scale(1.08); box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3); }
   .secao-titulo .icon-box.verde { background: linear-gradient(135deg, #1b5e20, #0a2a1a); color: #69f0ae; border-color: rgba(105, 240, 174, 0.2); box-shadow: 0 8px 20px rgba(105, 240, 174, 0.08); }
   .secao-titulo .icon-box.roxo { background: linear-gradient(135deg, #4a148c, #1a0a2a); color: #e040fb; border-color: rgba(224, 64, 251, 0.2); box-shadow: 0 8px 20px rgba(224, 64, 251, 0.08); }
   .secao-titulo .icon-box.laranja { background: linear-gradient(135deg, #bf360c, #2a1205); color: #ffab40; border-color: rgba(255, 171, 64, 0.2); box-shadow: 0 8px 20px rgba(255, 171, 64, 0.08); }
@@ -45,15 +48,18 @@
 
   /* ================= CARDS ================= */
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .tool-card { background: #f8fbff; border: 1px solid #e2ecf5; border-radius: 24px; padding: 28px; transition: 0.25s; position: relative; overflow: hidden; }
-  .tool-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 240, 255, 0.08); border-color: #00f0ff; }
+  .tool-card { background: #f8fbff; border: 1px solid #e2ecf5; border-radius: 24px; padding: 28px; transition: 0.3s; position: relative; overflow: hidden; }
+  .tool-card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 60%); opacity: 0; transition: 0.5s; pointer-events: none; }
+  .tool-card:hover::after { opacity: 1; transform: scale(1.2); }
+  .tool-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 240, 255, 0.12); border-color: #00f0ff; }
   .tool-card::before { content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: #00f0ff; }
   .tool-card.verde::before { background: #69f0ae; }
   .tool-card.roxo::before { background: #e040fb; }
   .tool-card.laranja::before { background: #ffab40; }
   .tool-card.rosa::before { background: #ff4081; }
   .tool-card.marrom::before { background: #a1887f; }
-  .tool-card .icone { font-size: 2rem; margin-bottom: 14px; display: inline-block; width: 60px; height: 60px; line-height: 60px; text-align: center; border-radius: 18px; background: #e6f0fe; color: #0f2e4f; }
+  .tool-card .icone { font-size: 2rem; margin-bottom: 14px; display: inline-block; width: 60px; height: 60px; line-height: 60px; text-align: center; border-radius: 18px; background: #e6f0fe; color: #0f2e4f; transition: 0.4s; }
+  .tool-card:hover .icone { transform: rotate(-8deg) scale(1.1); }
   .tool-card.verde .icone { background: #e8f5e9; color: #1b5e20; }
   .tool-card.roxo .icone { background: #f3e5f5; color: #4a148c; }
   .tool-card.laranja .icone { background: #fff3e0; color: #bf360c; }
@@ -76,25 +82,48 @@
   .tool-card.rosa ul li::before { color: #ff4081; }
   .tool-card.marrom ul li::before { color: #a1887f; }
 
+  /* ================= BOTÃO SAIBA MAIS ================= */
+  .btn-saiba-mais { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 20px; background: linear-gradient(135deg, #0f2e4f, #020b17); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); border-radius: 40px; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: 0.3s; cursor: pointer; font-family: inherit; }
+  .btn-saiba-mais:hover { background: #00f0ff; color: #020b17; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,240,255,0.35); }
+  .btn-saiba-mais i { font-size: 0.9rem; }
+  .btn-saiba-mais.verde { background: linear-gradient(135deg, #1b5e20, #0a2a1a); color: #69f0ae; border-color: rgba(105,240,174,0.3); }
+  .btn-saiba-mais.verde:hover { background: #69f0ae; color: #0a2a1a; box-shadow: 0 8px 24px rgba(105,240,174,0.35); }
+  .btn-saiba-mais.roxo { background: linear-gradient(135deg, #4a148c, #1a0a2a); color: #e040fb; border-color: rgba(224,64,251,0.3); }
+  .btn-saiba-mais.roxo:hover { background: #e040fb; color: #1a0a2a; box-shadow: 0 8px 24px rgba(224,64,251,0.35); }
+  .btn-saiba-mais.laranja { background: linear-gradient(135deg, #bf360c, #2a1205); color: #ffab40; border-color: rgba(255,171,64,0.3); }
+  .btn-saiba-mais.laranja:hover { background: #ffab40; color: #2a1205; box-shadow: 0 8px 24px rgba(255,171,64,0.35); }
+  .btn-saiba-mais.rosa { background: linear-gradient(135deg, #c2185b, #2a0a14); color: #ff4081; border-color: rgba(255,64,129,0.3); }
+  .btn-saiba-mais.rosa:hover { background: #ff4081; color: #2a0a14; box-shadow: 0 8px 24px rgba(255,64,129,0.35); }
+  .btn-saiba-mais.marrom { background: linear-gradient(135deg, #5d4037, #2a1205); color: #ffab91; border-color: rgba(255,171,145,0.3); }
+  .btn-saiba-mais.marrom:hover { background: #ffab91; color: #2a1205; box-shadow: 0 8px 24px rgba(255,171,145,0.35); }
+
+  /* ================= BOTÃO VOLTAR AO INÍCIO (DENTRO DE CADA SEÇÃO) ================= */
+  .btn-voltar-secao { display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; padding: 10px 22px; background: #fff; color: #0f2e4f; border: 1px solid #0f2e4f; border-radius: 40px; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: 0.3s; cursor: pointer; font-family: inherit; }
+  .btn-voltar-secao:hover { background: #0f2e4f; color: #00f0ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,46,79,0.25); }
+  .btn-voltar-secao i { font-size: 0.85rem; }
+
   /* ================= DESTAQUES ================= */
-  .destaque-box { background: linear-gradient(135deg, #f0f7ff, #e6f0fa); border-left: 6px solid #00f0ff; border-radius: 18px; padding: 24px 28px; margin: 24px 0; }
+  .destaque-box { background: linear-gradient(135deg, #f0f7ff, #e6f0fa); border-left: 6px solid #00f0ff; border-radius: 18px; padding: 24px 28px; margin: 24px 0; transition: 0.3s; }
+  .destaque-box:hover { transform: translateX(6px); box-shadow: 0 10px 30px rgba(0,240,255,0.1); }
   .destaque-box h4 { color: #0b2b44; font-size: 1.1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
   .destaque-box h4 i { color: #00f0ff; }
   .destaque-box p { font-size: 0.9rem; color: #3e5a7a; }
 
   /* ================= COMPATIBILIDADE ================= */
   .compat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
-  .compat-item { background: white; border: 1px solid #e2ecf5; border-radius: 16px; padding: 18px; text-align: center; transition: 0.2s; }
-  .compat-item:hover { border-color: #00f0ff; box-shadow: 0 6px 16px rgba(0, 240, 255, 0.08); transform: translateY(-2px); }
-  .compat-item i { font-size: 1.8rem; color: #0f2e4f; margin-bottom: 10px; display: block; }
+  .compat-item { background: white; border: 1px solid #e2ecf5; border-radius: 16px; padding: 18px; text-align: center; transition: 0.3s; }
+  .compat-item:hover { border-color: #00f0ff; box-shadow: 0 6px 16px rgba(0, 240, 255, 0.12); transform: translateY(-4px) scale(1.03); }
+  .compat-item i { font-size: 1.8rem; color: #0f2e4f; margin-bottom: 10px; display: block; transition: 0.3s; }
+  .compat-item:hover i { color: #00f0ff; transform: scale(1.15); }
   .compat-item strong { display: block; font-size: 0.9rem; color: #0b2b44; margin-bottom: 4px; }
   .compat-item span { font-size: 0.78rem; color: #6b7f93; }
 
   /* ================= RODAPÉ ================= */
   .rodape { background: #020b17; color: white; padding: 60px 50px; text-align: center; border-top: 2px solid #00f0ff; position: relative; overflow: hidden; }
-  .rodape::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%); border-radius: 50%; }
+  .rodape::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%); border-radius: 50%; animation: pulseGlow 8s ease-in-out infinite; }
   .rodape-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
-  .rodape .logo-rodape { max-width: 120px; height: auto; border-radius: 16px; border: 1px solid rgba(0, 240, 255, 0.25); box-shadow: 0 0 30px rgba(0, 240, 255, 0.08); margin-bottom: 24px; }
+  .rodape .logo-rodape { max-width: 120px; height: auto; border-radius: 16px; border: 1px solid rgba(0, 240, 255, 0.25); box-shadow: 0 0 30px rgba(0, 240, 255, 0.08); margin-bottom: 24px; transition: 0.3s; }
+  .rodape .logo-rodape:hover { box-shadow: 0 0 50px rgba(0,240,255,0.4); transform: scale(1.05); }
   .rodape h3 { font-size: 1.8rem; margin-bottom: 6px; color: #00f0ff; text-shadow: 0 0 20px rgba(0, 240, 255, 0.3); }
   .rodape .dev { color: #ffd54f; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; }
   .rodape .descricao { font-size: 0.95rem; color: #a8cbe8; margin-bottom: 30px; line-height: 1.7; }
@@ -113,6 +142,230 @@
   .btn-imprimir { position: fixed; bottom: 24px; right: 24px; background: #020b17; color: #00f0ff; border: 1px solid #00f0ff; padding: 14px 26px; border-radius: 40px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 240, 255, 0.2); display: flex; align-items: center; gap: 10px; font-size: 0.95rem; transition: 0.2s; z-index: 999; }
   .btn-imprimir:hover { background: #00f0ff; color: #020b17; transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0, 240, 255, 0.4); }
 
+  /* ================= BOTÃO VOLTAR AO TOPO ================= */
+  .btn-topo { position: fixed; bottom: 24px; left: 24px; width: 52px; height: 52px; background: linear-gradient(135deg, #0f2e4f, #020b17); color: #00f0ff; border: 1px solid #00f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 240, 255, 0.25); z-index: 999; opacity: 0; visibility: hidden; transform: translateY(20px); transition: 0.4s; }
+  .btn-topo.visivel { opacity: 1; visibility: visible; transform: translateY(0); }
+  .btn-topo:hover { background: #00f0ff; color: #020b17; transform: translateY(-4px) scale(1.08); box-shadow: 0 14px 34px rgba(0, 240, 255, 0.5); }
+
+  /* ================= ROBÔ TH.ONE — HUMANOIDE ================= */
+  #robo-thone {
+    position: fixed;
+    width: 70px;
+    height: 150px;
+    pointer-events: none;
+    z-index: 9998;
+    filter: drop-shadow(0 8px 16px rgba(0,240,255,0.35));
+    will-change: left, top;
+    transition: filter 0.3s;
+  }
+  #robo-thone .robo-wrap {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-origin: bottom center;
+  }
+
+  /* Cabeça */
+  #robo-thone .cabeca {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 42px; height: 38px;
+    background: linear-gradient(160deg, #f0faff 0%, #a8d8f0 55%, #6fa8c9 100%);
+    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+    border: 2px solid #0b2b44;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
+    z-index: 3;
+  }
+  #robo-thone .antena {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 10px; background: #0b2b44;
+  }
+  #robo-thone .antena::after {
+    content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #00f0ff; box-shadow: 0 0 8px #00f0ff, 0 0 14px rgba(0,240,255,0.6);
+    animation: roboBlink 1.6s ease-in-out infinite;
+  }
+  @keyframes roboBlink {
+    0%,100% { opacity: 1; box-shadow: 0 0 8px #00f0ff, 0 0 14px rgba(0,240,255,0.6); }
+    50% { opacity: 0.4; box-shadow: 0 0 3px #00f0ff; }
+  }
+  #robo-thone .olhos {
+    position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 7px;
+  }
+  #robo-thone .olho {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #a8ecff 30%, #00c8e0 70%, #008a9c 100%);
+    border: 1.2px solid #0b2b44;
+    position: relative;
+    box-shadow: 0 0 5px rgba(0,240,255,0.8);
+  }
+  #robo-thone .olho::after {
+    content: ''; position: absolute; top: 1.5px; left: 1.5px;
+    width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff;
+  }
+  #robo-thone .boca {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 3px; border-radius: 0 0 8px 8px;
+    background: #0b2b44;
+  }
+  #robo-thone .orelha {
+    position: absolute; top: 15px; width: 6px; height: 11px;
+    background: linear-gradient(160deg, #6fa8c9, #0b2b44);
+    border-radius: 3px;
+  }
+  #robo-thone .orelha.esq { left: -6px; }
+  #robo-thone .orelha.dir { right: -6px; }
+
+  /* Pescoço */
+  #robo-thone .pescoco {
+    position: absolute; top: 36px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 6px;
+    background: #5fa8d3;
+    border: 2px solid #0b2b44;
+    border-radius: 3px;
+    z-index: 2;
+  }
+
+  /* Corpo (tronco humano) */
+  #robo-thone .corpo {
+    position: absolute; top: 42px; left: 50%; transform: translateX(-50%);
+    width: 32px; height: 42px;
+    background: linear-gradient(160deg, #f0faff 0%, #a8d8f0 55%, #6fa8c9 100%);
+    border-radius: 45% 45% 30% 30% / 30% 30% 25% 25%;
+    border: 2px solid #0b2b44;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  #robo-thone .coracao {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle, #00f0ff 0%, #008a9c 100%);
+    box-shadow: 0 0 10px rgba(0,240,255,0.9);
+    animation: roboHeart 1.4s ease-in-out infinite;
+  }
+  @keyframes roboHeart {
+    0%,100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 8px rgba(0,240,255,0.8); }
+    50% { transform: translateX(-50%) scale(1.2); box-shadow: 0 0 18px rgba(0,240,255,1); }
+  }
+
+  /* Braços */
+  #robo-thone .braco {
+    position: absolute; top: 46px; width: 8px; height: 34px;
+    background: linear-gradient(160deg, #a8d8f0, #6fa8c9);
+    border: 2px solid #0b2b44;
+    border-radius: 5px;
+    transform-origin: top center;
+    z-index: 1;
+  }
+  #robo-thone .braco.esq { left: 12px; animation: roboArmSwing 1s ease-in-out infinite alternate; }
+  #robo-thone .braco.dir { right: 12px; animation: roboArmSwing 1s ease-in-out infinite alternate-reverse; }
+  @keyframes roboArmSwing {
+    0% { transform: rotate(-22deg); }
+    100% { transform: rotate(22deg); }
+  }
+  #robo-thone .mao {
+    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #0b2b44;
+    border: 1.5px solid #a8d8f0;
+  }
+
+  /* Pernas */
+  #robo-thone .perna {
+    position: absolute; top: 82px; width: 9px; height: 34px;
+    background: linear-gradient(160deg, #a8d8f0, #6fa8c9);
+    border: 2px solid #0b2b44;
+    border-radius: 5px;
+    transform-origin: top center;
+    z-index: 1;
+  }
+  #robo-thone .perna.esq { left: 20px; animation: roboLegWalk 0.8s ease-in-out infinite alternate; }
+  #robo-thone .perna.dir { right: 20px; animation: roboLegWalk 0.8s ease-in-out infinite alternate-reverse; }
+  @keyframes roboLegWalk {
+    0% { transform: rotate(-16deg); }
+    100% { transform: rotate(16deg); }
+  }
+  #robo-thone .pe {
+    position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 6px; border-radius: 3px;
+    background: #0b2b44;
+    border: 1.5px solid #a8d8f0;
+  }
+
+  /* Balão de fala */
+  #robo-thone .balao {
+    position: absolute;
+    top: -36px; left: 50%; transform: translateX(-50%);
+    background: #fff;
+    color: #0b2b44;
+    font-size: 11px; font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid #00f0ff;
+    box-shadow: 0 6px 18px rgba(0,240,255,0.3);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 10;
+  }
+  #robo-thone .balao::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px;
+    background: #fff;
+    border-right: 2px solid #00f0ff;
+    border-bottom: 2px solid #00f0ff;
+  }
+  #robo-thone .balao.visivel { opacity: 1; top: -42px; }
+
+  /* Controles do robô */
+  .robo-controle {
+    position: fixed;
+    bottom: 24px; left: 90px;
+    display: flex; gap: 8px;
+    z-index: 999;
+  }
+  .robo-controle button {
+    background: #020b17; color: #00f0ff;
+    border: 1px solid #00f0ff;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: 0.2s;
+    box-shadow: 0 4px 14px rgba(0,240,255,0.25);
+  }
+  .robo-controle button:hover {
+    background: #00f0ff; color: #020b17;
+    transform: translateY(-2px) scale(1.08);
+  }
+  .robo-controle button.ativo {
+    background: #00f0ff; color: #020b17;
+  }
+
+  @media (max-width: 700px) {
+    #robo-thone { width: 56px; height: 120px; }
+    #robo-thone .cabeca { width: 34px; height: 30px; }
+    #robo-thone .pescoco { top: 28px; }
+    #robo-thone .corpo { width: 26px; height: 34px; top: 33px; }
+    #robo-thone .braco { top: 37px; height: 26px; }
+    #robo-thone .braco.esq { left: 9px; }
+    #robo-thone .braco.dir { right: 9px; }
+    #robo-thone .perna { top: 65px; height: 27px; }
+    #robo-thone .perna.esq { left: 16px; }
+    #robo-thone .perna.dir { right: 16px; }
+    .robo-controle { left: 70px; bottom: 16px; }
+    .robo-controle button { width: 32px; height: 32px; font-size: 0.75rem; }
+  }
+
+  /* ================= ANIMAÇÕES ================= */
+  @keyframes pulseGlow { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+  @keyframes neonFlicker { 0%, 100% { text-shadow: 0 0 30px rgba(0, 240, 255, 0.4); } 50% { text-shadow: 0 0 50px rgba(0, 240, 255, 0.9), 0 0 20px rgba(0,240,255,0.6); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
   /* ================= RESPONSIVIDADE ================= */
   @media (max-width: 700px) {
     .capa { padding: 40px 24px; }
@@ -123,6 +376,7 @@
     .rodape { padding: 40px 22px; }
     .contato-box { padding: 20px; }
     .btn-imprimir { bottom: 16px; right: 16px; padding: 12px 18px; font-size: 0.85rem; }
+    .btn-topo { bottom: 16px; left: 16px; width: 46px; height: 46px; }
     .logo-container { flex-direction: column; align-items: flex-start; }
     .logo-img, .logo-fallback { max-width: 140px; width: 100%; }
   }
@@ -132,7 +386,7 @@
   @media print {
     body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .folder { box-shadow: none; border-radius: 0; max-width: 100%; width: 100%; }
-    .btn-imprimir { display: none; }
+    .btn-imprimir, .btn-topo, .btn-saiba-mais, .btn-voltar-secao, #robo-thone, .robo-controle { display: none; }
     .tool-card:hover { transform: none; box-shadow: none; }
     .tool-card { break-inside: avoid; }
     .secao { break-inside: avoid; }
@@ -148,6 +402,16 @@
     .bloco-final { page-break-before: always; page-break-inside: avoid; break-inside: avoid; padding-top: 20px; }
     .bloco-final .destaque-box { margin-top: 0; }
   }
+
+  /* Animação de caminhada do robô */
+  #robo-thone.andando .braco.esq { animation: roboArmSwing 0.5s ease-in-out infinite alternate; }
+  #robo-thone.andando .braco.dir { animation: roboArmSwing 0.5s ease-in-out infinite alternate-reverse; }
+  #robo-thone.andando .perna.esq { animation: roboLegWalk 0.45s ease-in-out infinite alternate; }
+  #robo-thone.andando .perna.dir { animation: roboLegWalk 0.45s ease-in-out infinite alternate-reverse; }
+  #robo-thone:not(.andando) .braco.esq { animation: none; transform: rotate(8deg); }
+  #robo-thone:not(.andando) .braco.dir { animation: none; transform: rotate(-8deg); }
+  #robo-thone:not(.andando) .perna.esq { animation: none; transform: rotate(0deg); }
+  #robo-thone:not(.andando) .perna.dir { animation: none; transform: rotate(0deg); }
 </style>
 </head>
 <body>
@@ -156,10 +420,44 @@
   <i class="fas fa-print"></i> Imprimir / Salvar PDF
 </button>
 
+<button class="btn-topo" id="btnTopo" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Voltar ao topo">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ================= ROBÔ TH.ONE ================= -->
+<div id="robo-thone">
+  <div class="balao" id="roboBalao">Olá! 👋</div>
+  <div class="robo-wrap">
+    <div class="cabeca">
+      <div class="antena"></div>
+      <div class="orelha esq"></div>
+      <div class="orelha dir"></div>
+      <div class="olhos">
+        <div class="olho"></div>
+        <div class="olho"></div>
+      </div>
+      <div class="boca"></div>
+    </div>
+    <div class="pescoco"></div>
+    <div class="corpo">
+      <div class="coracao"></div>
+    </div>
+    <div class="braco esq"><div class="mao"></div></div>
+    <div class="braco dir"><div class="mao"></div></div>
+    <div class="perna esq"><div class="pe"></div></div>
+    <div class="perna dir"><div class="pe"></div></div>
+  </div>
+</div>
+
+<div class="robo-controle">
+  <button id="roboBtnPasseia" class="ativo" title="Passear livremente" aria-label="Passear livremente"><i class="fas fa-route"></i></button>
+  <button id="roboBtnEsconde" title="Esconder robô" aria-label="Esconder robô"><i class="fas fa-eye-slash"></i></button>
+</div>
+
 <div class="folder">
 
   <!-- ================= CAPA ================= -->
-  <div class="capa">
+  <div class="capa" id="topo">
     <div class="capa-content">
       <div class="logo-container">
         <img src="https://ronaldolimarj77.github.io/folder/Logo.png" alt="Th.One Sistemas Inteligentes" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
@@ -274,69 +572,135 @@
 
       <div class="indice-grupos" id="indiceGrupos">
 
-        <!-- GESTÃO -->
         <div class="indice-grupo">
           <div class="indice-grupo-titulo"><span class="dot"></span> Sistemas de Gestão Empresarial</div>
           <ul>
-            <li data-busca="autopecas automotivo varejo estoque nfce sebrae xml"><a href="#gestao"><i class="fas fa-cogs"></i> AutoPeças PRO</a></li>
-            <li data-busca="terapias integrativas saude clinica agenda holistica"><a href="#gestao"><i class="fas fa-spa"></i> Terapias Integrativas</a></li>
-            <li data-busca="grafica comunicacao visual orcamento precificacao"><a href="#gestao"><i class="fas fa-print"></i> Gráfica Fácil</a></li>
-            <li data-busca="marcenaria moveis planejados obras oficina mdf"><a href="#gestao"><i class="fas fa-tree"></i> MarcenariaPRO</a></li>
-            <li data-busca="restaurante lanchonete mesas comandas cozinha garcom"><a href="#gestao"><i class="fas fa-utensils"></i> GourmetSys</a></li>
+            <li data-busca="autopecas automotivo varejo estoque nfce sebrae xml">
+              <a href="#gestao"><i class="fas fa-cogs"></i> AutoPeças PRO</a>
+              <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o AutoPecas PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="terapias integrativas saude clinica agenda holistica">
+              <a href="#gestao"><i class="fas fa-spa"></i> Terapias Integrativas</a>
+              <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o sistema de Terapias Integrativas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="grafica comunicacao visual orcamento precificacao">
+              <a href="#gestao"><i class="fas fa-print"></i> Gráfica Fácil</a>
+              <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o sistema Grafica Facil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="marcenaria moveis planejados obras oficina mdf">
+              <a href="#gestao"><i class="fas fa-tree"></i> MarcenariaPRO</a>
+              <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre o MarcenariaPRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="restaurante lanchonete mesas comandas cozinha garcom">
+              <a href="#gestao"><i class="fas fa-utensils"></i> GourmetSys</a>
+              <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre o GourmetSys."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
-        <!-- SST -->
         <div class="indice-grupo">
           <div class="indice-grupo-titulo rosa"><span class="dot"></span> Segurança do Trabalho</div>
           <ul>
-            <li data-busca="sst seguranca trabalho epi cipa treinamento nr1 pgr pcmso aso"><a href="#sst"><i class="fas fa-hard-hat"></i> SST PRO Completo</a></li>
+            <li data-busca="sst seguranca trabalho epi cipa treinamento nr1 pgr pcmso aso">
+              <a href="#sst"><i class="fas fa-hard-hat"></i> SST PRO Completo</a>
+              <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre o SST PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
-        <!-- FISCAL -->
         <div class="indice-grupo">
           <div class="indice-grupo-titulo roxo"><span class="dot"></span> Ferramentas Fiscais e Tributárias</div>
           <ul>
-            <li data-busca="nfse nacional dps adn sefin certificado icp brasil assinatura"><a href="#fiscal"><i class="fas fa-file-signature"></i> Emissor NFS-e Nacional</a></li>
-            <li data-busca="validador nfe nfce xml reforma tributaria ibs cbs auditoria"><a href="#fiscal"><i class="fas fa-check-double"></i> Validador NF-e / NFC-e</a></li>
-            <li data-busca="split payment ibs cbs reforma tributaria marketplace simples nacional"><a href="#fiscal"><i class="fas fa-hand-holding-usd"></i> Calculadora Split Payment</a></li>
-            <li data-busca="icms st substituicao tributaria mva interestadual"><a href="#fiscal"><i class="fas fa-calculator"></i> Calculadora ICMS-ST</a></li>
-            <li data-busca="receita txt escrituracao fiscal planilha excel leiaute"><a href="#fiscal"><i class="fas fa-file-export"></i> Conversor Receita → TXT</a></li>
+            <li data-busca="nfse nacional dps adn sefin certificado icp brasil assinatura">
+              <a href="#fiscal"><i class="fas fa-file-signature"></i> Emissor NFS-e Nacional</a>
+              <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o Emissor NFS-e Nacional."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="validador nfe nfce xml reforma tributaria ibs cbs auditoria">
+              <a href="#fiscal"><i class="fas fa-check-double"></i> Validador NF-e / NFC-e</a>
+              <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Validador NF-e / NFC-e."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="split payment ibs cbs reforma tributaria marketplace simples nacional">
+              <a href="#fiscal"><i class="fas fa-hand-holding-usd"></i> Calculadora Split Payment</a>
+              <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre a Calculadora Split Payment."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="icms st substituicao tributaria mva interestadual">
+              <a href="#fiscal"><i class="fas fa-calculator"></i> Calculadora ICMS-ST</a>
+              <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre a Calculadora ICMS-ST."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="receita txt escrituracao fiscal planilha excel leiaute">
+              <a href="#fiscal"><i class="fas fa-file-export"></i> Conversor Receita → TXT</a>
+              <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Receita para TXT."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
-        <!-- CONVERSORES -->
         <div class="indice-grupo">
           <div class="indice-grupo-titulo verde"><span class="dot"></span> Conversores e Utilitários</div>
           <ul>
-            <li data-busca="extrato ofx santander itau conciliacao bancaria contabilidade"><a href="#conversao"><i class="fas fa-university"></i> Conversor Extrato → OFX</a></li>
-            <li data-busca="planilha txt fiscal excel conversor leiaute posicional"><a href="#conversao"><i class="fas fa-file-pdf"></i> Planilha → TXT Fiscal</a></li>
+            <li data-busca="extrato ofx santander itau conciliacao bancaria contabilidade">
+              <a href="#conversao"><i class="fas fa-university"></i> Conversor Extrato → OFX</a>
+              <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Extrato para OFX."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="planilha txt fiscal excel conversor leiaute posicional">
+              <a href="#conversao"><i class="fas fa-file-pdf"></i> Planilha → TXT Fiscal</a>
+              <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Conversor Planilha para TXT Fiscal."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
-        <!-- CONSULTORIA -->
         <div class="indice-grupo">
           <div class="indice-grupo-titulo laranja"><span class="dot"></span> Consultoria, Governança e Segurança</div>
           <ul>
-            <li data-busca="contabil erp parametrizacao plano contas folha faturamento"><a href="#consultoria"><i class="fas fa-calculator"></i> Parametrização Contábil</a></li>
-            <li data-busca="ia inteligencia artificial prompt chatgpt gemini copilot"><a href="#consultoria"><i class="fas fa-robot"></i> Engenharia de Prompt</a></li>
-            <li data-busca="bi dashboard power bi data studio kpi indicadores"><a href="#consultoria"><i class="fas fa-chart-pie"></i> Dashboards & BI</a></li>
-            <li data-busca="integracao api rest soap webhook erp crm rpa middleware"><a href="#consultoria"><i class="fas fa-plug"></i> Integração entre Sistemas</a></li>
-            <li data-busca="governanca ti itil cobit lgpd iso 27001 risco"><a href="#consultoria"><i class="fas fa-shield-alt"></i> Governança em TI</a></li>
-            <li data-busca="infraestrutura servidor rede cloud aws azure gcp backup"><a href="#consultoria"><i class="fas fa-server"></i> Análise de Infraestrutura</a></li>
-            <li data-busca="forense digital pericia laudo evidencia fraude"><a href="#consultoria"><i class="fas fa-fingerprint"></i> Perícia Forense</a></li>
-            <li data-busca="ciberseguranca pentest siem firewall edr ameaca"><a href="#consultoria"><i class="fas fa-bug"></i> Cibersegurança</a></li>
-            <li data-busca="agil scrum kanban lean okr ci cd transformacao"><a href="#consultoria"><i class="fas fa-sync-alt"></i> Métodos Ágeis</a></li>
+            <li data-busca="contabil erp parametrizacao plano contas folha faturamento">
+              <a href="#consultoria"><i class="fas fa-calculator"></i> Parametrização Contábil</a>
+              <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre Parametrizacao Contabil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="ia inteligencia artificial prompt chatgpt gemini copilot">
+              <a href="#consultoria"><i class="fas fa-robot"></i> Engenharia de Prompt</a>
+              <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Engenharia de Prompt."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="bi dashboard power bi data studio kpi indicadores">
+              <a href="#consultoria"><i class="fas fa-chart-pie"></i> Dashboards & BI</a>
+              <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Dashboards e BI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="integracao api rest soap webhook erp crm rpa middleware">
+              <a href="#consultoria"><i class="fas fa-plug"></i> Integração entre Sistemas</a>
+              <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Integracao entre Sistemas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="governanca ti itil cobit lgpd iso 27001 risco">
+              <a href="#consultoria"><i class="fas fa-shield-alt"></i> Governança em TI</a>
+              <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre Governanca em TI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="infraestrutura servidor rede cloud aws azure gcp backup">
+              <a href="#consultoria"><i class="fas fa-server"></i> Análise de Infraestrutura</a>
+              <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Analise de Infraestrutura."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="forense digital pericia laudo evidencia fraude">
+              <a href="#consultoria"><i class="fas fa-fingerprint"></i> Perícia Forense</a>
+              <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre Pericia Forense."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="ciberseguranca pentest siem firewall edr ameaca">
+              <a href="#consultoria"><i class="fas fa-bug"></i> Cibersegurança</a>
+              <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Ciberseguranca."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="agil scrum kanban lean okr ci cd transformacao">
+              <a href="#consultoria"><i class="fas fa-sync-alt"></i> Métodos Ágeis</a>
+              <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Metodos Ageis."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
-        <!-- DESTAQUES -->
         <div class="indice-grupo indice-grupo-destaque">
           <div class="indice-grupo-titulo laranja"><span class="dot"></span> Por que escolher a Th.One</div>
           <ul>
-            <li data-busca="diferenciais 100 web offline pwa localstorage seguranca responsivo"><a href="#diferenciais"><i class="fas fa-star"></i> Diferenciais Técnicos</a></li>
-            <li data-busca="contato whatsapp email endereco renata ronaldo comercial"><a href="#contato"><i class="fas fa-address-book"></i> Fale Conosco</a></li>
+            <li data-busca="diferenciais 100 web offline pwa localstorage seguranca responsivo">
+              <a href="#diferenciais"><i class="fas fa-star"></i> Diferenciais Técnicos</a>
+              <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre os Diferenciais Tecnicos da Th.One."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
+            <li data-busca="contato whatsapp email endereco renata ronaldo comercial">
+              <a href="#contato"><i class="fas fa-address-book"></i> Fale Conosco</a>
+              <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de falar com a equipe Th.One."><i class="fas fa-comment-dots"></i> Saiba mais</button>
+            </li>
           </ul>
         </div>
 
@@ -354,7 +718,6 @@
         const vazio = document.getElementById('indiceVazio');
         const termo = document.getElementById('indiceTermo');
         const grupos = document.querySelectorAll('#indiceGrupos .indice-grupo');
-        const itens = document.querySelectorAll('#indiceGrupos li[data-busca]');
 
         function normalizar(txt) {
           return (txt || '').toLowerCase()
@@ -364,7 +727,6 @@
         function filtrar() {
           const q = normalizar(input.value.trim());
           limpar.classList.toggle('visivel', q.length > 0);
-
           let totalVisiveis = 0;
           grupos.forEach(function (grupo) {
             let visiveisNoGrupo = 0;
@@ -377,7 +739,6 @@
             grupo.style.display = visiveisNoGrupo === 0 ? 'none' : '';
             totalVisiveis += visiveisNoGrupo;
           });
-
           vazio.classList.toggle('visivel', totalVisiveis === 0);
           termo.textContent = input.value.trim();
         }
@@ -419,6 +780,7 @@
           <li>Relatórios em TXT, PDF e WhatsApp</li>
           <li>Proteção por senha contra cópia do código-fonte</li>
         </ul>
+        <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o AutoPecas PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card verde">
         <span class="icone"><i class="fas fa-spa"></i></span>
@@ -435,6 +797,7 @@
           <li>Financeiro com recibos e histórico por paciente</li>
           <li>Relatórios em TXT, PDF e WhatsApp</li>
         </ul>
+        <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o sistema de Terapias Integrativas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card roxo">
         <span class="icone"><i class="fas fa-print"></i></span>
@@ -450,6 +813,7 @@
           <li>Agenda de eventos e lembretes</li>
           <li>Relatórios de gestão, vendas e orçamentos</li>
         </ul>
+        <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o sistema Grafica Facil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card marrom">
         <span class="icone"><i class="fas fa-tree"></i></span>
@@ -465,6 +829,7 @@
           <li>Estoque de madeira, ferragens e tintas</li>
           <li>Emissor fiscal offline + importação NF-e</li>
         </ul>
+        <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre o MarcenariaPRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card laranja">
         <span class="icone"><i class="fas fa-utensils"></i></span>
@@ -480,8 +845,10 @@
           <li>Estoque de insumos com alertas mínimos</li>
           <li>Emissor NFC-e offline + importação NF-e</li>
         </ul>
+        <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre o GourmetSys."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= SST PRO ================= -->
@@ -516,8 +883,10 @@
           <li>Proteção contra cópia do código-fonte (F12, DevTools, clique direito)</li>
           <li>Backup e restauração em JSON + temas visuais personalizáveis</li>
         </ul>
+        <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre o SST PRO."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= FERRAMENTAS FISCAIS ================= -->
@@ -545,6 +914,7 @@
           <li>Consultas: Fisco Fácil, e-CAC/Integra Contador, Nota Carioca, Parâmetros Municipais</li>
           <li>Produção e Produção Restrita (homologação)</li>
         </ul>
+        <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre o Emissor NFS-e Nacional."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card">
         <span class="icone"><i class="fas fa-check-double"></i></span>
@@ -561,6 +931,7 @@
           <li>Exportação de relatório em Excel e PDF</li>
           <li>Dashboard com resumo de aprovadas/rejeitadas/parciais</li>
         </ul>
+        <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Validador NF-e / NFC-e."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card roxo">
         <span class="icone"><i class="fas fa-hand-holding-usd"></i></span>
@@ -577,6 +948,7 @@
           <li>Exportação PDF e Excel</li>
           <li>Consolidado por regime (Tradicional / Reforma / Simples)</li>
         </ul>
+        <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre a Calculadora Split Payment."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card laranja">
         <span class="icone"><i class="fas fa-calculator"></i></span>
@@ -591,6 +963,7 @@
           <li>Seleção de UF de origem e destino</li>
           <li>Alíquotas interestadual e interna configuráveis</li>
         </ul>
+        <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre a Calculadora ICMS-ST."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card verde">
         <span class="icone"><i class="fas fa-file-export"></i></span>
@@ -606,8 +979,10 @@
           <li>Diagnóstico de tamanho de linha em tempo real</li>
           <li>Exportação em ISO-8859-1 (padrão fiscal)</li>
         </ul>
+        <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Receita para TXT."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= CONVERSORES ================= -->
@@ -634,6 +1009,7 @@
           <li>Exportação CSV para auditoria</li>
           <li>Compatível com upload de arquivo ou drag-and-drop</li>
         </ul>
+        <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre o Conversor Extrato para OFX."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card">
         <span class="icone"><i class="fas fa-file-pdf"></i></span>
@@ -648,8 +1024,10 @@
           <li>Diagnóstico de tamanho de cada linha</li>
           <li>Verificação de bytes antes do download</li>
         </ul>
+        <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre o Conversor Planilha para TXT Fiscal."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= CONSULTORIA & GOVERNANÇA ================= -->
@@ -675,6 +1053,7 @@
           <li>Treinamento de equipes e documentação</li>
           <li>Auditoria de dados e reconciliação</li>
         </ul>
+        <button class="btn-saiba-mais rosa" data-saiba="Ola, gostaria de saber mais sobre Parametrizacao Contabil."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card roxo">
         <span class="icone"><i class="fas fa-robot"></i></span>
@@ -689,6 +1068,7 @@
           <li>Criação de assistentes virtuais personalizados</li>
           <li>Treinamento de equipes em IA generativa</li>
         </ul>
+        <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Engenharia de Prompt."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card laranja">
         <span class="icone"><i class="fas fa-chart-pie"></i></span>
@@ -703,6 +1083,7 @@
           <li>Automação de atualização e distribuição</li>
           <li>Storytelling com dados e relatórios executivos</li>
         </ul>
+        <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Dashboards e BI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card">
         <span class="icone"><i class="fas fa-plug"></i></span>
@@ -717,6 +1098,7 @@
           <li>Desenvolvimento de middlewares e barramentos de dados</li>
           <li>Monitoramento e log de integrações</li>
         </ul>
+        <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Integracao entre Sistemas."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card verde">
         <span class="icone"><i class="fas fa-shield-alt"></i></span>
@@ -731,6 +1113,7 @@
           <li>Auditoria de TI e planos de ação</li>
           <li>Indicadores de desempenho e maturidade</li>
         </ul>
+        <button class="btn-saiba-mais verde" data-saiba="Ola, gostaria de saber mais sobre Governanca em TI."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card laranja">
         <span class="icone"><i class="fas fa-server"></i></span>
@@ -745,6 +1128,7 @@
           <li>Otimização de custos e recursos</li>
           <li>Relatórios técnicos e roadmap de evolução</li>
         </ul>
+        <button class="btn-saiba-mais laranja" data-saiba="Ola, gostaria de saber mais sobre Analise de Infraestrutura."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card marrom">
         <span class="icone"><i class="fas fa-fingerprint"></i></span>
@@ -759,6 +1143,7 @@
           <li>Suporte a processos judiciais e administrativos</li>
           <li>Cadeia de custódia e conformidade legal</li>
         </ul>
+        <button class="btn-saiba-mais marrom" data-saiba="Ola, gostaria de saber mais sobre Pericia Forense."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card">
         <span class="icone"><i class="fas fa-bug"></i></span>
@@ -773,6 +1158,7 @@
           <li>Treinamento de conscientização em segurança</li>
           <li>Implementação de firewall, antivírus e EDR</li>
         </ul>
+        <button class="btn-saiba-mais" data-saiba="Ola, gostaria de saber mais sobre Ciberseguranca."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
       <div class="tool-card roxo">
         <span class="icone"><i class="fas fa-sync-alt"></i></span>
@@ -787,8 +1173,10 @@
           <li>Automação de pipelines CI/CD</li>
           <li>Gestão de mudanças e cultura ágil</li>
         </ul>
+        <button class="btn-saiba-mais roxo" data-saiba="Ola, gostaria de saber mais sobre Metodos Ageis."><i class="fas fa-comment-dots"></i> Saiba mais</button>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= DIFERENCIAIS ================= -->
@@ -832,6 +1220,7 @@
         <div class="compat-item"><i class="fas fa-print"></i><strong>Impressão</strong><span>Nativa do navegador</span></div>
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
   <!-- ================= CONTRACAPA ================= -->
@@ -879,9 +1268,210 @@
         Protegido pela Lei de Direitos Autorais nº 9.610/98 e LGPD (Lei nº 13.709/2018).
       </div>
     </div>
+    <a href="#topo" class="btn-voltar-secao" style="background: rgba(0,240,255,0.1); color: #00f0ff; border-color: #00f0ff; margin-top: 30px;"><i class="fas fa-arrow-up"></i> Voltar ao início</a>
   </div>
 
 </div>
+
+<!-- ================= SCRIPT GLOBAL ================= -->
+<script>
+  (function () {
+    // Botão voltar ao topo (aparece após 300px de scroll)
+    const btnTopo = document.getElementById('btnTopo');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) btnTopo.classList.add('visivel');
+      else btnTopo.classList.remove('visivel');
+    });
+
+    // Botões "Saiba mais" -> WhatsApp (alterna entre Dev e Gestora)
+    const WHATS_DEV = '5521969544112';
+    const WHATS_GESTORA = '5521999425072';
+    let contador = 0;
+
+    document.querySelectorAll('.btn-saiba-mais[data-saiba]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const numero = (contador % 2 === 0) ? WHATS_DEV : WHATS_GESTORA;
+        contador++;
+        const msg = encodeURIComponent(btn.dataset.saiba);
+        window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+      });
+    });
+
+    // Animação de entrada das seções (IntersectionObserver)
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.secao').forEach(function (sec) {
+        sec.style.animationPlayState = 'paused';
+        obs.observe(sec);
+      });
+    }
+
+    /* ================= ROBÔ TH.ONE — HUMANOIDE ================= */
+    const robo = document.getElementById('robo-thone');
+    const balao = document.getElementById('roboBalao');
+    const btnPasseia = document.getElementById('roboBtnPasseia');
+    const btnEsconde = document.getElementById('roboBtnEsconde');
+
+    const W_ROBO = 70, H_ROBO = 150;
+    let roboX = window.innerWidth * 0.5 - W_ROBO / 2;
+    let roboY = window.innerHeight - H_ROBO - 40;
+    let alvoX = roboX;
+    let alvoY = roboY;
+    let modo = 'passeia';
+    let frameId = null;
+    let balaoTimer = null;
+    let passeioTimer = null;
+    let direcaoOlhar = 1;
+
+    function mostrarBalao(txt) {
+      balao.textContent = txt;
+      balao.classList.add('visivel');
+      clearTimeout(balaoTimer);
+      balaoTimer = setTimeout(function () {
+        balao.classList.remove('visivel');
+      }, 2800);
+    }
+
+    function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function animar() {
+      const dx = alvoX - roboX;
+      const dy = alvoY - roboY;
+      const distancia = Math.sqrt(dx * dx + dy * dy);
+      const velocidade = 2.4;
+
+      if (distancia > 3) {
+        const passo = Math.min(velocidade, distancia);
+        roboX += (dx / distancia) * passo;
+        roboY += (dy / distancia) * passo;
+        if (Math.abs(dx) > 0.5) direcaoOlhar = dx > 0 ? 1 : -1;
+        const wrap = robo.querySelector('.robo-wrap');
+        wrap.style.transform = 'scaleX(' + direcaoOlhar + ')';
+        robo.classList.add('andando');
+      } else {
+        roboX = alvoX;
+        roboY = alvoY;
+        robo.classList.remove('andando');
+        if (modo === 'indo') {
+          modo = 'parado';
+          mostrarBalao('Cheguei! 👋');
+          clearTimeout(passeioTimer);
+          passeioTimer = setTimeout(function () {
+            if (modo === 'parado') {
+              modo = 'passeia';
+              escolherNovoPasseio();
+            }
+          }, 2500);
+        }
+      }
+
+      robo.style.left = roboX + 'px';
+      robo.style.top = roboY + 'px';
+      frameId = requestAnimationFrame(animar);
+    }
+
+    function escolherNovoPasseio() {
+      alvoX = 40 + Math.random() * (window.innerWidth - W_ROBO - 80);
+      alvoY = 60 + Math.random() * (window.innerHeight - H_ROBO - 120);
+      modo = 'passeia';
+    }
+
+    function iniciarPasseio() {
+      pararPasseio();
+      escolherNovoPasseio();
+      passeioTimer = setInterval(function () {
+        if (modo === 'passeia') {
+          escolherNovoPasseio();
+        }
+      }, 4000);
+    }
+
+    function pararPasseio() {
+      if (passeioTimer) { clearInterval(passeioTimer); passeioTimer = null; }
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.robo-controle')) return;
+      if (modo === 'escondido') return;
+
+      const rect = robo.getBoundingClientRect();
+      if (e.clientX >= rect.left && e.clientX <= rect.right &&
+          e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        const frasesClique = [
+          'Oi! 👋', 'Que bom te ver!', 'Posso ajudar?',
+          'Clique em Saiba Mais!', 'Sou o Th.One Bot 🤖'
+        ];
+        mostrarBalao(frasesClique[Math.floor(Math.random() * frasesClique.length)]);
+        return;
+      }
+
+      alvoX = limitar(e.clientX - W_ROBO / 2, 8, window.innerWidth - W_ROBO - 8);
+      alvoY = limitar(e.clientY - H_ROBO / 2, 8, window.innerHeight - H_ROBO - 8);
+      modo = 'indo';
+      pararPasseio();
+
+      if (Math.random() < 0.6) {
+        mostrarBalao('Indo até você! 🚶');
+      }
+    });
+
+    btnPasseia.addEventListener('click', function () {
+      if (modo === 'escondido') return;
+      modo = 'passeia';
+      btnPasseia.classList.add('ativo');
+      iniciarPasseio();
+      mostrarBalao('Vou passear! 🚶');
+    });
+
+    btnEsconde.addEventListener('click', function () {
+      if (modo === 'escondido') {
+        modo = 'passeia';
+        robo.style.opacity = '1';
+        robo.style.visibility = 'visible';
+        btnEsconde.innerHTML = '<i class="fas fa-eye-slash"></i>';
+        btnEsconde.title = 'Esconder robô';
+        iniciarPasseio();
+        mostrarBalao('Voltei! 🤖');
+      } else {
+        modo = 'escondido';
+        robo.style.opacity = '0';
+        robo.style.visibility = 'hidden';
+        btnEsconde.innerHTML = '<i class="fas fa-eye"></i>';
+        btnEsconde.title = 'Mostrar robô';
+        pararPasseio();
+      }
+    });
+
+    [btnPasseia, btnEsconde].forEach(function (b) {
+      b.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    });
+
+    robo.style.left = roboX + 'px';
+    robo.style.top = roboY + 'px';
+    iniciarPasseio();
+    animar();
+
+    setTimeout(function () {
+      mostrarBalao('Olá! 👋 Clique em qualquer lugar!');
+    }, 1200);
+
+    window.addEventListener('resize', function () {
+      roboX = limitar(roboX, 8, window.innerWidth - W_ROBO - 8);
+      roboY = limitar(roboY, 8, window.innerHeight - H_ROBO - 8);
+      alvoX = limitar(alvoX, 8, window.innerWidth - W_ROBO - 8);
+      alvoY = limitar(alvoY, 8, window.innerHeight - H_ROBO - 8);
+    });
+  })();
+</script>
 
 </body>
 </html>
